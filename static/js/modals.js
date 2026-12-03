@@ -1,0 +1,130 @@
+// Ficha del jugador y comparador.
+import { catalog, playerIn, slotOf, slotsFor } from "./store.js";
+import { $, POSITIONS, STATS, esc, flag, lastName, photo, radar } from "./ui.js";
+
+const HANDS = { right: "Derecha", left: "Izquierda" };
+const MEDALS = {
+  gold: { label: "Oro", icon: "bi-trophy-fill" },
+  silver: { label: "Plata", icon: "bi-award-fill" },
+  bronze: { label: "Bronce", icon: "bi-award-fill" },
+  award: { label: "Premio individual", icon: "bi-star-fill" },
+};
+
+let playerChart;
+let compareChart;
+
+// Agrupa los títulos repetidos: "CEV Champions League ×4".
+function achievementsHtml(player) {
+  const groups = new Map();
+  for (const item of player.achievements) {
+    const key = `${item.type}|${item.title}`;
+    if (!groups.has(key)) groups.set(key, { ...item, years: [] });
+    groups.get(key).years.push(item.year);
+  }
+  if (!groups.size) return "<p>Sin títulos registrados.</p>";
+  const order = Object.keys(MEDALS);
+  return `<ul class="honours">${[...groups.values()]
+    .sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type))
+    .map(({ type, title, years }) => `<li class="medal-${type}">
+      <i class="bi ${MEDALS[type].icon}" role="img" aria-label="${MEDALS[type].label}"></i>
+      <span>${esc(title)}${years.length > 1 ? ` <b>×${years.length}</b>` : ""}<small>${type === "award" ? "" : `${MEDALS[type].label}, `}${esc(years.join(", "))}</small></span>
+    </li>`).join("")}</ul>`;
+}
+
+function actionsHtml(player, activeSlot) {
+  const button = (action, text, style = "btn-quiet", slot = "") =>
+    `<button class="btn ${style}" type="button" data-action="${action}" data-slot="${slot}">${text}</button>`;
+  const slots = slotsFor(player.position);
+  const current = slotOf(player.id);
+  const compare = button("compare", "Comparar");
+  if (current) {
+    const other = slots.find((slot) => slot !== current);
+    return compare
+      + button("remove", "Quitar del equipo", "btn-quiet", current)
+      + (other ? button("assign", `Mover a ${other}`, "btn-quiet", other) : "")
+      + button("pick", "Cambiar jugador", "btn-accent", current);
+  }
+  const target = slots.includes(activeSlot) ? activeSlot : slots.find((slot) => !playerIn(slot));
+  return compare + (target ? [target] : slots).map((slot) => {
+    const replaced = playerIn(slot);
+    return button("assign", replaced ? `Reemplazar a ${lastName(replaced)}` : "Añadir a mi equipo", "btn-accent", slot);
+  }).join("");
+}
+
+export function openPlayer(id, activeSlot) {
+  const player = catalog.byId.get(id);
+  const country = catalog.teamByCode.get(player.team);
+  const fact = (label, value, unit = "") => `<div><dt>${label}</dt><dd>${value == null ? "—" : esc(value) + unit}</dd></div>`;
+  $("playerModalBody").innerHTML = `
+    <div class="profile">
+      <div class="profile-photo">
+        ${photo(player)}
+        <p class="profile-ovr">${player.ovr}<span>Media</span></p>
+      </div>
+      <div class="profile-main">
+        <p class="profile-country">${flag(player.team)} ${esc(country.name)}, n.º ${country.ranking} del ranking FIVB</p>
+        <h2 id="playerModalTitle">${esc(player.name)}</h2>
+        <p class="profile-role">${POSITIONS[player.position]}, dorsal ${player.number}</p>
+        <p class="profile-club"><i class="bi bi-shield-fill" aria-hidden="true"></i><span><b>${esc(player.club.name)}</b>${esc(player.club.league)}</span></p>
+        <p>${esc(player.summary)}</p>
+        <p class="profile-strength"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Punto fuerte: <b>${esc(player.strength)}</b></p>
+        <dl class="facts">
+          ${fact("Edad", player.age)}
+          ${fact("Estatura", player.height, " cm")}
+          ${fact("Alcance en ataque", player.spike_reach, " cm")}
+          ${fact("Alcance en bloqueo", player.block_reach, " cm")}
+          ${fact("Mano", HANDS[player.hand])}
+        </dl>
+      </div>
+      <section class="profile-stats">
+        <h3>Estadísticas</h3>
+        <div class="radar"><canvas id="playerRadar" role="img" aria-label="Gráfico de radar de ${esc(player.name)}"></canvas></div>
+        <dl class="stat-list">${Object.entries(STATS).map(([key, label]) => `<div><dt>${label}</dt><dd>${player.stats[key]}</dd></div>`).join("")}</dl>
+      </section>
+      <section class="profile-honours"><h3>Palmarés</h3>${achievementsHtml(player)}</section>
+    </div>`;
+  $("playerModalActions").innerHTML = actionsHtml(player, activeSlot);
+  $("playerModal").dataset.player = id;
+  playerChart?.destroy();
+  playerChart = radar($("playerRadar"), [player]);
+  bootstrap.Modal.getOrCreateInstance($("playerModal")).show();
+}
+
+export function closePlayer() {
+  bootstrap.Modal.getOrCreateInstance($("playerModal")).hide();
+}
+
+export function openCompare(ids) {
+  const players = ids.map((id) => catalog.byId.get(id));
+  const rows = [
+    ["Media", ...players.map((player) => player.ovr)],
+    ...Object.entries(STATS).map(([key, label]) => [label, ...players.map((player) => player.stats[key])]),
+    ["Estatura (cm)", ...players.map((player) => player.height)],
+  ];
+  const cell = (value, rival) => `<td${rival != null && value > rival ? ' class="wins"' : ""}>${value ?? "—"}</td>`;
+  $("compareModalBody").innerHTML = `
+    <h2 id="compareModalTitle">Frente a frente</h2>
+    <div class="versus">
+      <div class="radar"><canvas id="compareRadar" role="img" aria-label="Comparación de ${players.map((player) => esc(player.name)).join(" y ")}"></canvas></div>
+      <table>
+        <thead><tr><th scope="col"><span class="visually-hidden">Estadística</span></th>${players.map((player) => `<th scope="col">${flag(player.team)} ${lastName(player)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([label, a, b]) => `<tr><th scope="row">${label}</th>${cell(a, b)}${cell(b, a)}</tr>`).join("")}</tbody>
+      </table>
+    </div>`;
+  compareChart?.destroy();
+  compareChart = radar($("compareRadar"), players);
+  bootstrap.Modal.getOrCreateInstance($("compareModal")).show();
+}
+
+export function renderTray(compared) {
+  const tray = $("compareTray");
+  tray.hidden = !compared.length;
+  if (!compared.length) return;
+  const players = compared.map((id) => catalog.byId.get(id));
+  const position = POSITIONS[players[0].position].toLowerCase();
+  const names = players.map((player) => `<b>${esc(player.name)}</b>`).join(" y ");
+  tray.innerHTML = `
+    <p>${names}${players.length < 2 ? `. Elige otro jugador (${position}) para comparar.` : ""}</p>
+    ${players.length === 2 ? '<button class="btn btn-sm btn-accent" type="button" data-action="show">Comparar</button>' : ""}
+    <button class="btn btn-sm btn-quiet" type="button" data-action="clear">Cancelar</button>`;
+}

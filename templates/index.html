@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volley Dream Team</title>
+  <meta name="description" content="Arma tu equipo ideal con los titulares de las mejores selecciones de voleibol masculino.">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><img src="{{ url_for('static', filename='img/favicon.svg') }}" alt="" width="30" height="30"> Volley Dream Team</h1>
+    <p class="ranking-date" id="rankingDate"></p>
+  </header>
+
+  <section class="scorebug" aria-label="Métricas del equipo">
+    <div class="scorebug-team">
+      <span class="scorebug-name" id="scoreName"></span>
+      <span class="scorebug-count" id="scoreCount"></span>
+    </div>
+    <dl class="metrics" id="metrics"></dl>
+  </section>
+
+  <main class="workspace">
+    <section class="court-panel" id="courtPanel" aria-label="Mi equipo">
+      <div class="team-form">
+        <div class="team-name">
+          <label for="teamName">Nombre del club</label>
+          <input class="form-control" id="teamName" maxlength="28" placeholder="Mi Dream Team" autocomplete="off">
+        </div>
+        <div class="team-color">
+          <label for="teamColor">Uniforme</label>
+          <input class="form-control form-control-color" id="teamColor" type="color">
+        </div>
+      </div>
+
+      <div class="arena">
+        <div class="net" aria-hidden="true"></div>
+        <div class="court" id="court"></div>
+      </div>
+
+      <div class="court-actions">
+        <button class="btn btn-accent" id="autoFill" type="button"><i class="bi bi-shuffle" aria-hidden="true"></i> Autocompletar</button>
+        <button class="btn btn-quiet" id="clearCourt" type="button"><i class="bi bi-eraser" aria-hidden="true"></i> Limpiar cancha</button>
+        <div class="dropup">
+          <button class="btn btn-quiet" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Más opciones"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" id="exportTeam" type="button"><i class="bi bi-download" aria-hidden="true"></i> Exportar equipo</button></li>
+            <li><button class="dropdown-item" id="importTeam" type="button"><i class="bi bi-upload" aria-hidden="true"></i> Importar equipo</button></li>
+          </ul>
+        </div>
+        <input id="importFile" type="file" accept="application/json,.json" aria-label="Archivo del equipo" hidden>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="catalog-head">
+        <h2 id="catalogTitle">Jugadores</h2>
+        <p id="resultCount" role="status"></p>
+      </div>
+
+      <div class="filters">
+        <div class="search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="search" type="search" placeholder="Jugador o club" aria-label="Buscar por jugador o club" autocomplete="off">
+        </div>
+        <select class="form-select" id="filterTeam" aria-label="País"><option value="">País</option></select>
+        <select class="form-select" id="filterPosition" aria-label="Posición"><option value="">Posición</option></select>
+        <select class="form-select" id="sortBy" aria-label="Ordenar por">
+          <option value="ovr">Mayor media</option>
+          <option value="attack">Mejor ataque</option>
+          <option value="block">Mejor bloqueo</option>
+          <option value="serve">Mejor saque</option>
+          <option value="height">Más altos</option>
+        </select>
+      </div>
+
+      <div class="picking" id="picking" hidden>
+        <span id="pickingText"></span>
+        <button class="btn btn-sm btn-quiet" id="cancelPicking" type="button">Cancelar</button>
+      </div>
+
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <aside class="compare-tray" id="compareTray" aria-label="Comparador" hidden></aside>
+
+  {% include "partials/modals.html" %}
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body">
+        <span id="toastText"></span>
+        <button class="btn btn-sm btn-link" id="toastUndo" type="button">Deshacer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
