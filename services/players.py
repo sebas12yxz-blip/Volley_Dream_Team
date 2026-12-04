@@ -20,6 +20,16 @@ OVR_WEIGHTS = {
     "L": {"reception": 0.47, "defense": 0.47, "setting": 0.06},
 }
 
+# Los pesos favorecen a los especialistas (al líbero solo se le mide lo que mejor hace).
+# Para poder comparar posiciones, el tramo de la izquierda pasa a valer el de la derecha.
+OVR_SCALE = {
+    "S": ((81, 93), (81, 93)),
+    "OPP": ((82, 90), (81, 94)),
+    "OH": ((81, 90), (80, 94)),
+    "MB": ((82, 90), (81, 92)),
+    "L": ((82, 92), (80, 89)),
+}
+
 
 class DataError(ValueError):
     """El contenido de players.json no es válido."""
@@ -86,7 +96,10 @@ def _age(birthdate):
 
 def _ovr(player):
     weights = OVR_WEIGHTS[player["position"]]
-    return round(sum(player["stats"][stat] * weight for stat, weight in weights.items()))
+    raw = sum(player["stats"][stat] * weight for stat, weight in weights.items())
+    (raw_low, raw_high), (low, high) = OVR_SCALE[player["position"]]
+    scaled = low + (raw - raw_low) * (high - low) / (raw_high - raw_low)
+    return max(1, min(99, round(scaled)))
 
 
 def _find_images():
