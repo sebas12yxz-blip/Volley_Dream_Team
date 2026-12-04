@@ -2044,24 +2044,28 @@
       "strength": "Dominio en la red"
     },
     {
-      "id": "wilson_alexis",
-      "name": "Alexis Wilson",
+      "id": "concepcion_javier",
+      "name": "Javier Concepción",
       "team": "CUB",
-      "number": 99,
+      "number": 5,
       "position": "MB",
-      "birthdate": "2003-10-23",
-      "height": 202,
-      "spike_reach": 369,
-      "block_reach": 340,
+      "birthdate": "1997-12-27",
+      "height": 200,
+      "spike_reach": 356,
+      "block_reach": 350,
       "hand": null,
-      "club": {"name": "VfB Friedrichshafen", "league": "Bundesliga (Alemania)"},
-      "stats": {"attack": 83, "block": 86, "serve": 76, "reception": 22, "defense": 56, "setting": 41},
+      "club": {"name": "Akkuş Belediyespor", "league": "Efeler Ligi (Turquía)"},
+      "stats": {"attack": 86, "block": 84, "serve": 86, "reception": 24, "defense": 57, "setting": 43},
       "achievements": [
-        {"title": "Campeonato NORCECA", "year": 2026, "type": "bronze"},
-        {"title": "Mejor bloqueador del Campeonato NORCECA", "year": 2026, "type": "award"}
+        {"title": "Campeonato NORCECA", "year": 2019, "type": "gold"},
+        {"title": "Campeonato NORCECA", "year": 2015, "type": "silver"},
+        {"title": "Juegos Panamericanos", "year": 2019, "type": "silver"},
+        {"title": "Mundial sub-21", "year": 2017, "type": "silver"},
+        {"title": "Campeonato NORCECA", "year": 2023, "type": "bronze"},
+        {"title": "Mejor sacador de los Juegos Centroamericanos y del Caribe", "year": 2023, "type": "award"}
       ],
-      "summary": "Central de mucho salto que ya destaca por su bloqueo en los torneos continentales.",
-      "strength": "Bloqueo"
+      "summary": "Central rápido en ataque y con un saque poco habitual en su puesto. Era titular con Cuba hasta su lesión en junio de 2026.",
+      "strength": "Saque"
     },
     {
       "id": "garcia_yonder",
