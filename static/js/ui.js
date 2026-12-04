@@ -53,12 +53,14 @@ export function toast(message, { canUndo = false } = {}) {
   bootstrap.Toast.getOrCreateInstance($("toast"), { delay: 4500 }).show();
 }
 
+export const hideToast = () => bootstrap.Toast.getOrCreateInstance($("toast")).hide();
+
 // En el móvil, el aviso taparía los botones de la ficha.
-document.addEventListener("show.bs.modal", () => bootstrap.Toast.getOrCreateInstance($("toast")).hide());
+document.addEventListener("show.bs.modal", hideToast);
 
 $("toastUndo").addEventListener("click", () => {
   undo();
-  bootstrap.Toast.getOrCreateInstance($("toast")).hide();
+  hideToast();
 });
 
 const SERIES = ["#0891b2", "#e65f00"];

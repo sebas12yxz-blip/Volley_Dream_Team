@@ -12,6 +12,9 @@ export const SLOTS = [
   { id: "L", position: "L" },
 ];
 
+// Zona de cada titular al empezar. Los cruzados (1-4, 2-5, 3-6) quedan en diagonal.
+const START_ROTATION = { S: 2, OH1: 3, MB1: 4, OPP: 5, OH2: 6, MB2: 1 };
+
 export const catalog = { players: [], teams: [], byId: new Map(), teamByCode: new Map() };
 export let team = emptyTeam();
 
@@ -19,7 +22,12 @@ const listeners = [];
 let previous = null;
 
 function emptyTeam() {
-  return { name: "", color: DEFAULT_COLOR, slots: Object.fromEntries(SLOTS.map((slot) => [slot.id, null])) };
+  return {
+    name: "",
+    color: DEFAULT_COLOR,
+    slots: Object.fromEntries(SLOTS.map((slot) => [slot.id, null])),
+    rotation: { ...START_ROTATION },
+  };
 }
 
 // Acepta solo datos válidos: sirve para localStorage y para archivos importados.
@@ -27,6 +35,10 @@ function sanitize(raw) {
   const clean = emptyTeam();
   if (typeof raw?.name === "string") clean.name = raw.name.slice(0, 28);
   if (/^#[0-9a-f]{6}$/i.test(raw?.color)) clean.color = raw.color;
+  const zones = Object.keys(START_ROTATION).map((slotId) => raw?.rotation?.[slotId]);
+  if ([1, 2, 3, 4, 5, 6].every((zone) => zones.includes(zone))) {
+    Object.keys(START_ROTATION).forEach((slotId, index) => { clean.rotation[slotId] = zones[index]; });
+  }
   const used = new Set();
   for (const { id, position } of SLOTS) {
     const player = catalog.byId.get(raw?.slots?.[id]);
@@ -93,6 +105,18 @@ export function assign(playerId, slotId) {
   slots[slotId] = playerId;
   commit({ ...team, slots });
 }
+
+// Adelantar sigue el giro del reglamento (2→1→6→5→4→3→2). Atrasar es el giro contrario.
+export function rotate(forward) {
+  const turn = (zone) => (forward ? (zone + 4) % 6 : zone % 6) + 1;
+  commit({ ...team, rotation: Object.fromEntries(Object.entries(team.rotation).map(([id, zone]) => [id, turn(zone)])) });
+}
+
+export function swapZones(a, b) {
+  commit({ ...team, rotation: { ...team.rotation, [a]: team.rotation[b], [b]: team.rotation[a] } });
+}
+
+export const resetRotation = () => commit({ ...team, rotation: { ...START_ROTATION } });
 
 // Completa los espacios libres. Con la cancha llena, sortea un equipo nuevo.
 export function autoFill() {

@@ -131,12 +131,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
     rgb(11 17 32 / .45);
 }
 .court {
-  display: grid; grid-template-areas: "OH1 MB1 OPP" "OH2 MB2 S" ". L .";
+  position: relative; isolation: isolate;
+  display: grid; grid-template-areas: "z4 z3 z2" "z5 z6 z1" "turn L place";
   grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: clamp(450px, calc(100dvh - 276px), 700px);
-  border: 3px solid #fff; border-top: 0;
-  background: linear-gradient(var(--court-front) 33.3%, #fff 33.3% calc(33.3% + 3px), var(--court) calc(33.3% + 3px));
+  height: clamp(375px, calc(100dvh - 276px), 700px);
 }
+.court::before {
+  content: ""; position: absolute; inset: 0 0 33.33%; z-index: -1;
+  border: 3px solid #fff; border-top: 0;
+  background: linear-gradient(var(--court-front) 50%, #fff 50% calc(50% + 3px), var(--court) calc(50% + 3px));
+}
+.court-slots { display: contents; }
+.zone { display: inline-grid; place-items: center; min-width: 17px; padding: 0 4px; color: #0b1120; background: #fff; border-radius: 3px; font-weight: 700; }
+[data-bs-theme="light"] .zone { color: #fff; background: #0b1120; }
+.slot-main[aria-pressed="true"] .plate { outline: 3px solid #fff; }
+.rotation { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 8px 4px 0; color: #fff; }
+.rotation-turn { grid-area: turn; }
+.rotation-place { grid-area: place; }
+.rotation p { font: 600 1.1rem/1.1 var(--display); text-align: center; }
+.rotation #rotationTurn { display: grid; gap: 6px; }
+.rotation .btn {
+  --bs-btn-color: #fff; --bs-btn-border-color: rgb(255 255 255 / .45);
+  --bs-btn-hover-color: #0b1120; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: #0b1120; --bs-btn-active-bg: #fff;
+  width: 100%; max-width: 150px; min-height: 34px; margin-inline: auto; padding: 4px 2px; font-size: .82rem; white-space: nowrap;
+}
+.rotation .btn[aria-pressed="true"] { color: #0b1120; background: #fff; }
 .slot { position: relative; display: flex; justify-content: center; min-width: 0; min-height: 0; padding: 10px 4px 8px; }
 .slot-main {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
@@ -150,7 +170,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 .plate b { padding: 0 7px; color: var(--gold); }
 .plate-name { flex: 1; overflow: hidden; padding-right: 7px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .slot-label { font-size: .78rem; white-space: nowrap; }
-.slot:not(.is-empty) .slot-label { position: absolute; top: 0; left: 0; display: flex; gap: 5px; align-items: center; padding: 2px 6px; background: var(--bg); border-radius: 4px; }
+.slot:not(.is-empty) .slot-label { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 4px 5px; background: var(--bg); border-radius: 4px; }
 .slot-remove {
   position: absolute; top: 8px; right: max(2px, calc(50% - 78px));
   display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
@@ -340,7 +360,7 @@ body:has(.compare-tray:not([hidden])) .toast-container { margin-bottom: 72px; }
   .modal-footer .btn { flex: 1 1 40%; }
   .court-actions { flex-wrap: nowrap; gap: 8px; }
   .court-actions > .btn { flex: 1 1 auto; padding-inline: 6px; font-size: .92rem; white-space: nowrap; }
-  .slot:not(.is-empty) .slot-label { flex-direction: column; gap: 1px; padding: 3px 4px; font-size: .68rem; }
+  .slot:not(.is-empty) .slot-label { gap: 1px; padding: 3px 4px; font-size: .68rem; }
   .slot-remove { width: 26px; height: 26px; }
   .slot-plus { width: 46px; height: 46px; }
   .plate { font-size: .95rem; }
