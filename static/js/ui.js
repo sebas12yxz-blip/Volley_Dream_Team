@@ -66,6 +66,8 @@ const SERIES = ["#0891b2", "#e65f00"];
 export function radar(canvas, players) {
   const font = { family: "Inter", size: 12 };
   const comparing = players.length > 1;
+  const css = getComputedStyle(document.documentElement);
+  const [line, muted, text] = ["--line", "--muted", "--text"].map((name) => css.getPropertyValue(name));
   // Al comparar, la escala se acerca a los valores para que se note la diferencia.
   const lowest = Math.min(...players.flatMap((player) => Object.values(player.stats)));
   const min = comparing ? Math.max(0, Math.floor((lowest - 10) / 10) * 10) : 0;
@@ -91,14 +93,14 @@ export function radar(canvas, players) {
         r: {
           min,
           max: 100,
-          ticks: { display: comparing, stepSize: comparing ? 10 : 25, color: "#a5b4cd", backdropColor: "transparent" },
-          grid: { color: "#2b3a55" },
-          angleLines: { color: "#2b3a55" },
-          pointLabels: { color: "#cbd5e6", font },
+          ticks: { display: comparing, stepSize: comparing ? 10 : 25, color: muted, backdropColor: "transparent" },
+          grid: { color: line },
+          angleLines: { color: line },
+          pointLabels: { color: text, font },
         },
       },
       plugins: {
-        legend: { display: comparing, position: "bottom", labels: { color: "#cbd5e6", font, usePointStyle: true } },
+        legend: { display: comparing, position: "bottom", labels: { color: text, font, usePointStyle: true } },
       },
     },
   });

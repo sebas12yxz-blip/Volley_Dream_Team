@@ -3,6 +3,7 @@ import * as store from "./store.js";
 import { renderCatalog, setupFilters } from "./catalog.js";
 import { renderCourt } from "./court.js";
 import { closePlayer, openCompare, openPlayer, renderTray } from "./modals.js";
+import { setupSettings } from "./settings.js";
 import { $, POSITIONS, plain, toast } from "./ui.js";
 
 let activeSlot = null; // Espacio de la cancha que se está rellenando.
@@ -184,6 +185,7 @@ try {
   bindEvents();
   store.subscribe(render);
   render();
+  setupSettings(render).catch(console.error);
 } catch (error) {
   console.error(error);
   $("cards").innerHTML = '<div class="no-results"><p>No se pudieron cargar los jugadores.</p><p id="loadError"></p></div>';

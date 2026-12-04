@@ -1,4 +1,5 @@
 // Cancha, datos del club y métricas en tiempo real.
+import { measure } from "./prefs.js";
 import { SLOTS, lineup, playerIn, team } from "./store.js";
 import { $, POSITIONS, esc, flag, lastName, photo } from "./ui.js";
 
@@ -15,7 +16,7 @@ function computeMetrics() {
     { label: "Ataque", value: average(only("OPP", "OH", "MB").map((player) => player.stats.attack)) },
     { label: "Bloqueo", value: average(only("S", "OPP", "OH", "MB").map((player) => player.stats.block)) },
     { label: "Recep. y defensa", value: average(only("OH", "L").flatMap((player) => [player.stats.reception, player.stats.defense])) },
-    { label: "Estatura", value: average(players.map((player) => player.height)), unit: "cm" },
+    { label: "Estatura", value: average(players.map((player) => player.height)), format: (cm) => measure(cm).replace(" cm", "<small> cm</small>") },
   ];
 }
 
@@ -58,9 +59,9 @@ export function renderCourt(activeSlot) {
   $("scoreName").textContent = team.name.trim() || "Mi Dream Team";
   $("scoreCount").textContent = `${lineup().length} de ${SLOTS.length} titulares`;
   $("court").innerHTML = SLOTS.map((slot) => slotHtml(slot, activeSlot)).join("");
-  $("metrics").innerHTML = computeMetrics().map(({ label, value, unit, main }) => `
+  $("metrics").innerHTML = computeMetrics().map(({ label, value, main, format = Math.round }) => `
     <div class="metric${main ? " is-main" : ""}">
       <dt>${label}</dt>
-      <dd>${value == null ? "—" : Math.round(value)}${value != null && unit ? `<small> ${unit}</small>` : ""}</dd>
+      <dd>${value == null ? "—" : format(value)}</dd>
     </div>`).join("");
 }

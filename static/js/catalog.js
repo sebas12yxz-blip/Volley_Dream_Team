@@ -1,4 +1,5 @@
 // Buscador, filtros y tarjetas de jugadores.
+import { measure, prefs } from "./prefs.js";
 import { catalog, slotOf } from "./store.js";
 import { $, POSITIONS, STATS, esc, flag, photo, plain } from "./ui.js";
 
@@ -16,18 +17,19 @@ function results() {
   const country = $("filterTeam").value;
   const position = $("filterPosition").value;
   const sort = $("sortBy").value;
+  const favorite = (player) => player.team === prefs.favorite;
   const score = (player) => player.stats[sort] ?? player[sort] ?? 0;
   return catalog.players
     .filter((player) => (!country || player.team === country)
       && (!position || player.position === position)
       && (!query || plain(`${player.name} ${player.club.name}`).includes(query)))
-    .sort((a, b) => score(b) - score(a) || b.ovr - a.ovr || a.name.localeCompare(b.name));
+    .sort((a, b) => favorite(b) - favorite(a) || score(b) - score(a) || b.ovr - a.ovr || a.name.localeCompare(b.name));
 }
 
 function cardHtml(player, compared) {
   const slot = slotOf(player.id);
   const sort = $("sortBy").value;
-  const detail = STATS[sort] ? `${STATS[sort]} ${player.stats[sort]}` : `${player.height ?? "—"} cm`;
+  const detail = STATS[sort] ? `${STATS[sort]} ${player.stats[sort]}` : measure(player.height);
   const name = esc(player.name);
   return `<article class="card-player${slot ? " in-team" : ""}" data-player-card="${esc(player.id)}">
     <button class="card-open" type="button" data-action="open" aria-label="Ver ficha de ${name}"></button>

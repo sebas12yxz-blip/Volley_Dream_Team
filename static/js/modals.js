@@ -1,4 +1,5 @@
 // Ficha del jugador y comparador.
+import { measure } from "./prefs.js";
 import { catalog, playerIn, slotOf, slotsFor } from "./store.js";
 import { $, POSITIONS, STATS, esc, flag, lastName, photo, radar } from "./ui.js";
 
@@ -54,7 +55,7 @@ function actionsHtml(player, activeSlot) {
 export function openPlayer(id, activeSlot) {
   const player = catalog.byId.get(id);
   const country = catalog.teamByCode.get(player.team);
-  const fact = (label, value, unit = "") => `<div><dt>${label}</dt><dd>${value == null ? "—" : esc(value) + unit}</dd></div>`;
+  const fact = (label, value) => `<div><dt>${label}</dt><dd>${esc(value ?? "—")}</dd></div>`;
   $("playerModalBody").innerHTML = `
     <div class="profile">
       <div class="profile-photo">
@@ -70,9 +71,9 @@ export function openPlayer(id, activeSlot) {
         <p class="profile-strength"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Punto fuerte: <b>${esc(player.strength)}</b></p>
         <dl class="facts">
           ${fact("Edad", player.age)}
-          ${fact("Estatura", player.height, " cm")}
-          ${fact("Alcance en ataque", player.spike_reach, " cm")}
-          ${fact("Alcance en bloqueo", player.block_reach, " cm")}
+          ${fact("Estatura", measure(player.height))}
+          ${fact("Alcance en ataque", measure(player.spike_reach))}
+          ${fact("Alcance en bloqueo", measure(player.block_reach))}
           ${fact("Mano", HANDS[player.hand])}
         </dl>
       </div>
@@ -99,16 +100,16 @@ export function openCompare(ids) {
   const rows = [
     ["Media", ...players.map((player) => player.ovr)],
     ...Object.entries(STATS).map(([key, label]) => [label, ...players.map((player) => player.stats[key])]),
-    ["Estatura (cm)", ...players.map((player) => player.height)],
+    ["Estatura", ...players.map((player) => player.height)],
   ];
-  const cell = (value, rival) => `<td${rival != null && value > rival ? ' class="wins"' : ""}>${value ?? "—"}</td>`;
+  const cell = (value, rival, text = value) => `<td${rival != null && value > rival ? ' class="wins"' : ""}>${text}</td>`;
   $("compareModalBody").innerHTML = `
     <h2 id="compareModalTitle">Frente a frente</h2>
     <div class="versus">
       <div class="radar"><canvas id="compareRadar" role="img" aria-label="Comparación de ${players.map((player) => esc(player.name)).join(" y ")}"></canvas></div>
       <table>
         <thead><tr><th scope="col"><span class="visually-hidden">Estadística</span></th>${players.map((player) => `<th scope="col">${flag(player.team)} ${lastName(player)}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map(([label, a, b]) => `<tr><th scope="row">${label}</th>${cell(a, b)}${cell(b, a)}</tr>`).join("")}</tbody>
+        <tbody>${rows.map(([label, a, b]) => `<tr><th scope="row">${label}</th>${label === "Estatura" ? cell(a, b, measure(a)) + cell(b, a, measure(b)) : cell(a, b) + cell(b, a)}</tr>`).join("")}</tbody>
       </table>
     </div>`;
   compareChart?.destroy();

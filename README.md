@@ -18,6 +18,12 @@ En macOS o Linux, usa `venv/bin/python` en lugar de `.\venv\Scripts\python.exe`.
 
 Para activar el entorno en PowerShell, ejecuta `.\venv\Scripts\Activate.ps1`. No es necesario si usas los comandos de arriba.
 
+## Cuentas
+
+Las cuentas y sus equipos se guardan en `instance/accounts.db`, en este equipo. Las contraseñas se guardan cifradas (hash) y no se pueden recuperar. No compartas la carpeta `instance`.
+
+Este servidor es para uso local. Antes de publicar la web en internet, quita `debug=True`, usa HTTPS y limita los intentos de inicio de sesión.
+
 ## Fotos
 
 Copia cada foto en `static/img/players/` con el `id` del jugador como nombre, por ejemplo `ishikawa_yuki.jpg`. También sirven `.png` y `.webp`. El tamaño recomendado es 600 × 800 px. Recarga la página para verla.

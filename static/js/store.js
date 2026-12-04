@@ -107,8 +107,10 @@ export function autoFill() {
   commit({ ...team, slots });
 }
 
+export const loadTeam = (raw) => commit(sanitize(raw));
+
 export function importTeam(text) {
   const raw = JSON.parse(text);
   if (!raw?.slots || typeof raw.slots !== "object") throw new Error("Formato desconocido");
-  commit(sanitize(raw));
+  loadTeam(raw);
 }

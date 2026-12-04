@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Volley Dream Team</title>
   <meta name="description" content="Arma tu equipo ideal con los titulares de las mejores selecciones de voleibol masculino.">
-  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
+  <script>
+    // Aplica el tema guardado antes de pintar la página (ver static/js/prefs.js).
+    try {
+      const { theme } = JSON.parse(localStorage.getItem("volley-dream-team-prefs")) ?? {};
+      const light = theme === "light" || (theme === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
+      document.documentElement.dataset.bsTheme = light ? "light" : "dark";
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,8 +24,11 @@
 </head>
 <body>
   <header class="topbar">
-    <h1 class="brand"><img src="{{ url_for('static', filename='img/favicon.svg') }}" alt="" width="30" height="30"> Volley Dream Team</h1>
+    <h1 class="brand"><img src="{{ url_for('static', filename='img/favicon.png') }}" alt="" width="30" height="30"> Volley Dream Team</h1>
     <p class="ranking-date" id="rankingDate"></p>
+    <button class="btn btn-quiet settings-open" type="button" data-bs-toggle="offcanvas" data-bs-target="#settings" aria-controls="settings">
+      <i class="bi bi-gear-fill" aria-hidden="true"></i> <span>Configuración</span>
+    </button>
   </header>
 
   <section class="scorebug" aria-label="Métricas del equipo">
@@ -94,6 +105,7 @@
   <aside class="compare-tray" id="compareTray" aria-label="Comparador" hidden></aside>
 
   {% include "partials/modals.html" %}
+  {% include "partials/settings.html" %}
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
