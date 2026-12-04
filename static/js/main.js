@@ -9,13 +9,11 @@ import { $, POSITIONS, hideToast, plain, toast } from "./ui.js";
 let activeSlot = null; // Espacio de la cancha que se está rellenando.
 let savedPosition = ""; // Filtro de posición anterior a elegir un espacio.
 let compared = [];
-let arranging = false; // Modo para cambiar jugadores de zona.
-let moving = null; // Primer espacio elegido para el cambio.
 
 const isNarrow = () => matchMedia("(max-width: 991.98px)").matches;
 
 function render() {
-  renderCourt(arranging ? moving : activeSlot, arranging);
+  renderCourt(activeSlot);
   renderCatalog(compared);
   renderTray(compared);
   $("picking").hidden = !activeSlot;
@@ -26,7 +24,6 @@ function render() {
 }
 
 function startPicking(slotId) {
-  arranging = false;
   if (!activeSlot) savedPosition = $("filterPosition").value;
   activeSlot = slotId;
   $("filterPosition").value = store.SLOTS.find((slot) => slot.id === slotId).position;
@@ -60,26 +57,6 @@ function remove(slotId) {
   const player = store.playerIn(slotId);
   store.removeFrom(slotId);
   toast(`${player.name} sale del equipo`, { canUndo: true });
-}
-
-function toggleArranging() {
-  stopPicking();
-  arranging = !arranging;
-  moving = null;
-  render();
-}
-
-// El primer toque elige el espacio y el segundo hace el cambio.
-function move(slotId) {
-  const first = moving;
-  moving = first ? null : slotId;
-  if (first && first !== slotId) {
-    hideToast();
-    store.swapZones(first, slotId);
-  } else {
-    render();
-  }
-  document.querySelector(`[data-slot="${slotId}"] .slot-main`).focus();
 }
 
 function rotate(forward) {
@@ -145,14 +122,11 @@ function bindEvents() {
     if (action === "pick") startPicking(slotId);
     if (action === "open") openPlayer(store.team.slots[slotId], null);
     if (action === "remove") remove(slotId);
-    if (action === "move") move(slotId);
   });
 
   $("rotateForward").addEventListener("click", () => rotate(true));
   $("rotateBack").addEventListener("click", () => rotate(false));
-  $("arrange").addEventListener("click", toggleArranging);
   $("resetRotation").addEventListener("click", () => {
-    moving = null;
     store.resetRotation();
     toast("Rotación inicial", { canUndo: true });
   });

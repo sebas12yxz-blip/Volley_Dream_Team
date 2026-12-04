@@ -32,21 +32,12 @@ function inkFor(hex) {
 // Orden de lectura: delanteros, zagueros y líbero.
 const READING_ORDER = [4, 3, 2, 5, 6, 1, undefined];
 
-function slotHtml({ id, position }, activeSlot, arranging) {
+function slotHtml({ id, position }, activeSlot) {
   const player = playerIn(id);
   const active = activeSlot === id ? " is-active" : "";
   const zone = team.rotation[id];
   const area = zone ? `z${zone}` : id;
   const zoneHtml = zone ? `<span class="zone">${zone}</span>` : "";
-  if (arranging) {
-    const who = player ? `${esc(player.name)}, ${id}` : id;
-    return `<div class="slot${player ? "" : " is-empty"}${active}" data-slot="${id}" style="grid-area:${area}">
-      <button class="slot-main" type="button" data-action="move" aria-pressed="${activeSlot === id}" aria-label="Mover a ${who}, zona ${zone}" ${zone ? "" : "disabled"}>
-        ${player ? `${photo(player)}<span class="plate"><b>${player.ovr}</b><span class="plate-name">${lastName(player)}</span></span>` : '<span class="slot-plus"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>'}
-        <span class="slot-label">${zoneHtml} <b>${id}</b></span>
-      </button>
-    </div>`;
-  }
   if (!player) {
     return `<div class="slot is-empty${active}" data-slot="${id}" style="grid-area:${area}">
       <button class="slot-main" type="button" data-action="pick" aria-label="Elegir ${POSITIONS[position].toLowerCase()} para ${id}">
@@ -65,7 +56,7 @@ function slotHtml({ id, position }, activeSlot, arranging) {
   </div>`;
 }
 
-export function renderCourt(activeSlot, arranging) {
+export function renderCourt(activeSlot) {
   const root = document.documentElement.style;
   root.setProperty("--kit", team.color);
   root.setProperty("--kit-ink", inkFor(team.color));
@@ -75,11 +66,8 @@ export function renderCourt(activeSlot, arranging) {
   $("scoreCount").textContent = `${lineup().length} de ${SLOTS.length} titulares`;
   $("court").innerHTML = READING_ORDER
     .map((zone) => SLOTS.find((slot) => team.rotation[slot.id] === zone))
-    .map((slot) => slotHtml(slot, activeSlot, arranging)).join("");
-  $("rotationName").textContent = arranging ? "Toca dos jugadores para cambiarlos de zona" : `Armador en ${team.rotation.S}`;
-  $("rotationTurn").hidden = arranging;
-  $("arrange").setAttribute("aria-pressed", arranging);
-  $("arrange").textContent = arranging ? "Listo" : "Acomodar";
+    .map((slot) => slotHtml(slot, activeSlot)).join("");
+  $("rotationName").textContent = `Armador en ${team.rotation.S}`;
   $("metrics").innerHTML = computeMetrics().map(({ label, value, main, format = Math.round }) => `
     <div class="metric${main ? " is-main" : ""}">
       <dt>${label}</dt>

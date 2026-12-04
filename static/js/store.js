@@ -112,10 +112,6 @@ export function rotate(forward) {
   commit({ ...team, rotation: Object.fromEntries(Object.entries(team.rotation).map(([id, zone]) => [id, turn(zone)])) });
 }
 
-export function swapZones(a, b) {
-  commit({ ...team, rotation: { ...team.rotation, [a]: team.rotation[b], [b]: team.rotation[a] } });
-}
-
 export const resetRotation = () => commit({ ...team, rotation: { ...START_ROTATION } });
 
 // Completa los espacios libres. Con la cancha llena, sortea un equipo nuevo.

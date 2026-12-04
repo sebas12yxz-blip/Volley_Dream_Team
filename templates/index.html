@@ -56,16 +56,13 @@
         <div class="net" aria-hidden="true"></div>
         <div class="court">
           <div class="court-slots" id="court"></div>
-          <div class="rotation rotation-turn" role="group" aria-label="Rotar el equipo">
+          <div class="rotation" role="group" aria-label="Rotar el equipo">
             <p id="rotationName" role="status"></p>
-            <div id="rotationTurn">
-              <button class="btn btn-sm" id="rotateForward" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Adelantar</button>
-              <button class="btn btn-sm" id="rotateBack" type="button"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Atrasar</button>
+            <div class="rotation-buttons">
+              <button id="rotateBack" type="button" aria-label="Atrasar" data-tip="Atrasar"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+              <button id="resetRotation" type="button" aria-label="Inicial" data-tip="Inicial"><i class="bi bi-house" aria-hidden="true"></i></button>
+              <button id="rotateForward" type="button" aria-label="Adelantar" data-tip="Adelantar"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
             </div>
-          </div>
-          <div class="rotation rotation-place" role="group" aria-label="Acomodar el equipo">
-            <button class="btn btn-sm" id="arrange" type="button" aria-pressed="false">Acomodar</button>
-            <button class="btn btn-sm" id="resetRotation" type="button">Inicial</button>
           </div>
         </div>
       </div>

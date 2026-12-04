@@ -132,7 +132,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 }
 .court {
   position: relative; isolation: isolate;
-  display: grid; grid-template-areas: "z4 z3 z2" "z5 z6 z1" "turn L place";
+  display: grid; grid-template-areas: "z4 z3 z2" "z5 z6 z1" "turn L .";
   grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-columns: repeat(3, minmax(0, 1fr));
   height: clamp(375px, calc(100dvh - 276px), 700px);
 }
@@ -144,19 +144,22 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 .court-slots { display: contents; }
 .zone { display: inline-grid; place-items: center; min-width: 17px; padding: 0 4px; color: #0b1120; background: #fff; border-radius: 3px; font-weight: 700; }
 [data-bs-theme="light"] .zone { color: #fff; background: #0b1120; }
-.slot-main[aria-pressed="true"] .plate { outline: 3px solid #fff; }
-.rotation { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 8px 4px 0; color: #fff; }
-.rotation-turn { grid-area: turn; }
-.rotation-place { grid-area: place; }
-.rotation p { font: 600 1.1rem/1.1 var(--display); text-align: center; }
-.rotation #rotationTurn { display: grid; gap: 6px; }
-.rotation .btn {
-  --bs-btn-color: #fff; --bs-btn-border-color: rgb(255 255 255 / .45);
-  --bs-btn-hover-color: #0b1120; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff;
-  --bs-btn-active-color: #0b1120; --bs-btn-active-bg: #fff;
-  width: 100%; max-width: 150px; min-height: 34px; margin-inline: auto; padding: 4px 2px; font-size: .82rem; white-space: nowrap;
+.rotation { display: flex; grid-area: turn; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; }
+.rotation p { font: 600 1.1rem/1.1 var(--display); }
+.rotation-buttons { display: flex; }
+.rotation button {
+  position: relative; display: grid; place-items: center; width: 34px; height: 36px; padding: 0;
+  color: rgb(255 255 255 / .8); background: none; border: 0; border-radius: 50%; font-size: 1.15rem;
+  transition: color .2s, background-color .2s;
 }
-.rotation .btn[aria-pressed="true"] { color: #0b1120; background: #fff; }
+.rotation button:hover { color: #fff; background: rgb(255 255 255 / .16); }
+.rotation button::after {
+  content: attr(data-tip); position: absolute; top: 100%; left: 50%; z-index: 2; transform: translateX(-50%);
+  padding: 2px 7px; color: #0b1120; background: #fff; border-radius: 4px; font-size: .75rem; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.rotation button:focus-visible::after { opacity: 1; }
+@media (hover: hover) { .rotation button:hover::after { opacity: 1; } }
 .slot { position: relative; display: flex; justify-content: center; min-width: 0; min-height: 0; padding: 10px 4px 8px; }
 .slot-main {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
