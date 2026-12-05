@@ -94,6 +94,22 @@ function toggleCompare(playerId) {
   render();
 }
 
+// Botón "Volver arriba": aparece al bajar más de 350 px.
+function setupBackToTop() {
+  const button = $("toTop");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    button.classList.toggle("is-visible", window.scrollY > 350);
+  };
+  window.addEventListener("scroll", () => {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }, { passive: true });
+  button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  update();
+}
+
 function bindEvents() {
   setupFilters((event) => {
     // Cambiar la posición a mano cancela la elección en curso.
@@ -174,6 +190,7 @@ function bindEvents() {
   $("importTeam").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", importTeam);
   setupPlayerNav();
+  setupBackToTop();
 }
 
 try {

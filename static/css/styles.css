@@ -369,6 +369,21 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 .toast-container { z-index: 1100; }
 .toast[data-tone="success"] { border-left: 4px solid var(--cyan); }
 .toast[data-tone="error"] { border-left: 4px solid var(--bs-danger); }
+
+/* Volver arriba */
+.to-top {
+  position: fixed; bottom: 24px; right: 24px; z-index: 1030;
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  color: var(--cyan); background: var(--glass); backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); border-radius: 50%;
+  box-shadow: 0 0 14px var(--glow), 0 8px 22px rgb(0 0 0 / .3); font-size: 1.3rem;
+  opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden;
+  transition: opacity .25s, transform .25s, visibility 0s .25s, bottom .25s, box-shadow .2s;
+}
+.to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .25s, transform .25s, bottom .25s, box-shadow .2s; }
+.to-top:hover { box-shadow: 0 0 0 4px var(--glow), 0 0 24px var(--glow); transform: translateY(-2px); }
+/* Sube para no tapar el aviso ni el comparador. */
+body:has(.toast.show) .to-top, body:has(.compare-tray:not([hidden])) .to-top { bottom: 92px; }
 body:has(.compare-tray:not([hidden])) .toast-container { margin-bottom: 72px; }
 
 @media (max-width: 1399.98px) {
@@ -409,6 +424,7 @@ body:has(.compare-tray:not([hidden])) .toast-container { margin-bottom: 72px; }
   .player-nav { width: 40px; height: 40px; }
   .player-nav.is-prev { left: 6px; }
   .player-nav.is-next { right: 6px; }
+  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
   .court-actions { gap: 8px; }
   .court-actions > .btn { flex: 1 1 auto; padding-inline: 6px; font-size: .92rem; white-space: nowrap; }
   .court-actions > .btn-file { flex: 1 1 40%; }
