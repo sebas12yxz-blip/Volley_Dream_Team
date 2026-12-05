@@ -315,10 +315,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 }
 .player-nav.is-prev { left: -76px; }
 .player-nav.is-next { right: -76px; }
-.player-nav:hover { background: rgb(17 24 39 / .75); border-color: var(--cyan); box-shadow: 0 0 0 4px var(--glow), 0 0 26px var(--glow); transform: translateY(-50%) scale(1.1); }
+/* Bootstrap desactiva el ratón en .modal-dialog; las flechas lo recuperan. */
+.player-nav { pointer-events: auto; cursor: pointer; }
+.player-nav:hover, .player-nav:focus-visible {
+  color: var(--cyan); background: rgb(17 24 39 / .8); border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgb(0 229 255 / .25), 0 0 22px rgb(0 229 255 / .55), 0 0 44px rgb(0 229 255 / .3);
+  transform: translateY(-50%) scale(1.12);
+}
 .player-nav:active { transform: translateY(-50%) scale(.96); }
 [data-bs-theme="light"] .player-nav { color: var(--text); background: rgb(255 255 255 / .7); border-color: rgb(11 17 32 / .14); }
-[data-bs-theme="light"] .player-nav:hover { background: rgb(255 255 255 / .92); border-color: var(--cyan); }
+[data-bs-theme="light"] .player-nav:hover, [data-bs-theme="light"] .player-nav:focus-visible { color: var(--cyan); background: rgb(255 255 255 / .95); border-color: var(--cyan); box-shadow: 0 0 0 4px var(--glow), 0 0 22px rgb(11 110 133 / .45); }
 
 .versus { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 20px; }
 .versus .radar { height: 360px; }
