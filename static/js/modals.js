@@ -116,12 +116,23 @@ export function openPlayer(id, activeSlot, ids = [id]) {
 }
 
 // Cambia de jugador sin cerrar la ficha; la lista es circular.
+// Ilumina la flecha de la dirección del movimiento (clic, teclado o deslizamiento) y apaga la otra.
+let litTimer;
+function lightArrow(step) {
+  const [on, off] = step > 0 ? ["playerNext", "playerPrev"] : ["playerPrev", "playerNext"];
+  $(off).classList.remove("is-lit");
+  $(on).classList.add("is-lit");
+  clearTimeout(litTimer);
+  litTimer = setTimeout(() => $(on).classList.remove("is-lit"), 450);
+}
+
 export function stepPlayer(step) {
   const total = nav.ids.length;
   if (total < 2 || !$("playerModal").classList.contains("show")) return;
   nav.index = (nav.index + step + total) % total;
   renderPlayer(nav.ids[nav.index], nav.slot);
   renderNav();
+  lightArrow(step);
   const body = $("playerModalBody");
   body.scrollTop = 0;
   if (!reduceMotion()) {
@@ -141,12 +152,16 @@ export function setupPlayerNav() {
   const typing = (target) => target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
   const onKey = (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || typing(event.target)) return;
-    if (event.key === "ArrowRight") stepPlayer(1);
-    else if (event.key === "ArrowLeft") stepPlayer(-1);
-    else if (event.key === "Escape") closePlayer();
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      // Con teclado, la flecha clicada antes suelta el foco y el cursor deja de iluminarla.
+      modal.classList.add("is-keyboard");
+      if (document.activeElement?.classList.contains("player-nav")) modal.focus({ preventScroll: true });
+      stepPlayer(event.key === "ArrowRight" ? 1 : -1);
+    } else if (event.key === "Escape") closePlayer();
     else return;
     event.preventDefault();
   };
+  modal.addEventListener("mousemove", () => modal.classList.remove("is-keyboard"));
   modal.addEventListener("shown.bs.modal", () => document.addEventListener("keydown", onKey));
   modal.addEventListener("hide.bs.modal", () => document.removeEventListener("keydown", onKey));
 
