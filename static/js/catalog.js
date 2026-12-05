@@ -19,17 +19,21 @@ export function results() {
   const sort = $("sortBy").value;
   const favorite = (player) => player.team === prefs.favorite;
   const score = (player) => player.stats[sort] ?? player[sort] ?? 0;
+  // Todo se ordena de mayor a menor, salvo la edad: primero los más jóvenes.
+  const direction = sort === "age" ? -1 : 1;
   return catalog.players
     .filter((player) => (!country || player.team === country)
       && (!position || player.position === position)
       && (!query || plain(`${player.name} ${player.club.name}`).includes(query)))
-    .sort((a, b) => favorite(b) - favorite(a) || score(b) - score(a) || b.ovr - a.ovr || a.name.localeCompare(b.name));
+    .sort((a, b) => favorite(b) - favorite(a) || direction * (score(b) - score(a)) || b.ovr - a.ovr || a.name.localeCompare(b.name));
 }
 
 function cardHtml(player, compared) {
   const slot = slotOf(player.id);
   const sort = $("sortBy").value;
-  const detail = STATS[sort] ? `${STATS[sort]} ${player.stats[sort]}` : measure(player.height);
+  let detail = measure(player.height);
+  if (STATS[sort]) detail = `${STATS[sort]} ${player.stats[sort]}`;
+  else if (sort === "age") detail = `${player.age} años`;
   const name = esc(player.name);
   return `<article class="card-player${slot ? " in-team" : ""}" data-player-card="${esc(player.id)}">
     <button class="card-open" type="button" data-action="open" aria-label="Ver ficha de ${name}"></button>
