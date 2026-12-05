@@ -1,10 +1,15 @@
 <div class="modal fade" id="playerModal" tabindex="-1" aria-labelledby="playerModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
-    <div class="modal-content">
+    <div class="modal-content" id="playerModalContent">
       <button class="btn-close modal-x" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       <div class="modal-body" id="playerModalBody"></div>
-      <div class="modal-footer" id="playerModalActions"></div>
+      <div class="modal-footer">
+        <p class="nav-count" id="playerNavCount" aria-live="polite"></p>
+        <div class="player-actions" id="playerModalActions"></div>
+      </div>
     </div>
+    <button class="player-nav is-prev" id="playerPrev" type="button" aria-label="Jugador anterior" title="Anterior (←)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <button class="player-nav is-next" id="playerNext" type="button" aria-label="Jugador siguiente" title="Siguiente (→)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
   </div>
 </div>
 

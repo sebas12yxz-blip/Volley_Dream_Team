@@ -32,6 +32,11 @@ function inkFor(hex) {
 // Orden de lectura: delanteros, zagueros y líbero.
 const READING_ORDER = [4, 3, 2, 5, 6, 1, undefined];
 
+// Jugadores de la cancha en el orden en que se ven, para recorrerlos en la ficha.
+export const courtOrder = () => READING_ORDER
+  .map((zone) => SLOTS.find((slot) => team.rotation[slot.id] === zone))
+  .map((slot) => team.slots[slot.id]).filter(Boolean);
+
 function slotHtml({ id, position }, activeSlot) {
   const player = playerIn(id);
   const active = activeSlot === id ? " is-active" : "";

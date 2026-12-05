@@ -13,6 +13,9 @@ const MEDALS = {
 
 let playerChart;
 let compareChart;
+// Lista que recorren las flechas de la ficha: el catálogo filtrado y ordenado, o la cancha.
+const nav = { ids: [], index: 0, slot: null };
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Agrupa los títulos repetidos: "CEV Champions League ×4".
 function achievementsHtml(player) {
@@ -52,7 +55,7 @@ function actionsHtml(player, activeSlot) {
   }).join("");
 }
 
-export function openPlayer(id, activeSlot) {
+function renderPlayer(id, activeSlot) {
   const player = catalog.byId.get(id);
   const country = catalog.teamByCode.get(player.team);
   const fact = (label, value) => `<div><dt>${label}</dt><dd>${esc(value ?? "—")}</dd></div>`;
@@ -88,7 +91,77 @@ export function openPlayer(id, activeSlot) {
   $("playerModal").dataset.player = id;
   playerChart?.destroy();
   playerChart = radar($("playerRadar"), [player]);
+}
+
+function renderNav() {
+  const { ids, index } = nav;
+  const many = ids.length > 1;
+  $("playerPrev").hidden = !many;
+  $("playerNext").hidden = !many;
+  $("playerNavCount").textContent = many ? `${index + 1} / ${ids.length}` : "";
+  if (!many) return;
+  const name = (offset) => catalog.byId.get(ids[(index + offset + ids.length) % ids.length]).name;
+  $("playerPrev").setAttribute("aria-label", `Jugador anterior: ${name(-1)}`);
+  $("playerNext").setAttribute("aria-label", `Jugador siguiente: ${name(1)}`);
+}
+
+// ids: lista por la que se podrá navegar. Si no incluye al jugador, solo se ve su ficha.
+export function openPlayer(id, activeSlot, ids = [id]) {
+  nav.ids = ids.includes(id) ? [...ids] : [id];
+  nav.index = nav.ids.indexOf(id);
+  nav.slot = activeSlot;
+  renderPlayer(id, activeSlot);
+  renderNav();
   bootstrap.Modal.getOrCreateInstance($("playerModal")).show();
+}
+
+// Cambia de jugador sin cerrar la ficha; la lista es circular.
+export function stepPlayer(step) {
+  const total = nav.ids.length;
+  if (total < 2 || !$("playerModal").classList.contains("show")) return;
+  nav.index = (nav.index + step + total) % total;
+  renderPlayer(nav.ids[nav.index], nav.slot);
+  renderNav();
+  const body = $("playerModalBody");
+  body.scrollTop = 0;
+  if (!reduceMotion()) {
+    body.animate(
+      [{ opacity: 0, transform: `translateX(${step * 28}px)` }, { opacity: 1, transform: "none" }],
+      { duration: 240, easing: "cubic-bezier(.2, .7, .2, 1)" },
+    );
+  }
+}
+
+// Flechas, teclado (← → Esc) y deslizamiento horizontal en pantallas táctiles.
+export function setupPlayerNav() {
+  const modal = $("playerModal");
+  $("playerPrev").addEventListener("click", () => stepPlayer(-1));
+  $("playerNext").addEventListener("click", () => stepPlayer(1));
+
+  const typing = (target) => target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
+  const onKey = (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || typing(event.target)) return;
+    if (event.key === "ArrowRight") stepPlayer(1);
+    else if (event.key === "ArrowLeft") stepPlayer(-1);
+    else if (event.key === "Escape") closePlayer();
+    else return;
+    event.preventDefault();
+  };
+  modal.addEventListener("shown.bs.modal", () => document.addEventListener("keydown", onKey));
+  modal.addEventListener("hide.bs.modal", () => document.removeEventListener("keydown", onKey));
+
+  let start = null;
+  const content = $("playerModalContent");
+  content.addEventListener("touchstart", (event) => {
+    start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  }, { passive: true });
+  content.addEventListener("touchend", (event) => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPlayer(dx < 0 ? 1 : -1);
+  }, { passive: true });
 }
 
 export function closePlayer() {

@@ -1,8 +1,8 @@
 // Une el estado con la interfaz y responde a las acciones del usuario.
 import * as store from "./store.js";
-import { renderCatalog, setupFilters } from "./catalog.js";
-import { renderCourt } from "./court.js";
-import { closePlayer, openCompare, openPlayer, renderTray } from "./modals.js";
+import { renderCatalog, results, setupFilters } from "./catalog.js";
+import { courtOrder, renderCourt } from "./court.js";
+import { closePlayer, openCompare, openPlayer, renderTray, setupPlayerNav } from "./modals.js";
 import { setupSettings } from "./settings.js";
 import { exportTeam, importTeam } from "./share.js";
 import { $, POSITIONS, hideToast, toast } from "./ui.js";
@@ -12,6 +12,9 @@ let savedPosition = ""; // Filtro de posición anterior a elegir un espacio.
 let compared = [];
 
 const isNarrow = () => matchMedia("(max-width: 991.98px)").matches;
+
+// La ficha recorre la lista filtrada del catálogo.
+const openFromCatalog = (id) => openPlayer(id, activeSlot, results().map((player) => player.id));
 
 function render() {
   renderCourt(activeSlot);
@@ -73,7 +76,7 @@ function toggle(playerId) {
   if (slots.includes(activeSlot) && current !== activeSlot) return assign(playerId, activeSlot);
   if (current) return remove(current);
   const target = slots.find((slot) => !store.playerIn(slot)) ?? (slots.length === 1 ? slots[0] : null);
-  return target ? assign(playerId, target) : openPlayer(playerId, activeSlot);
+  return target ? assign(playerId, target) : openFromCatalog(playerId);
 }
 
 function toggleCompare(playerId) {
@@ -102,7 +105,7 @@ function bindEvents() {
     const action = event.target.closest("[data-action]")?.dataset.action;
     const slotId = event.target.closest("[data-slot]")?.dataset.slot;
     if (action === "pick") startPicking(slotId);
-    if (action === "open") openPlayer(store.team.slots[slotId], null);
+    if (action === "open") openPlayer(store.team.slots[slotId], null, courtOrder());
     if (action === "remove") remove(slotId);
   });
 
@@ -116,7 +119,7 @@ function bindEvents() {
   $("cards").addEventListener("click", (event) => {
     const action = event.target.closest("[data-action]")?.dataset.action;
     const id = event.target.closest("[data-player-card]")?.dataset.playerCard;
-    if (action === "open") openPlayer(id, activeSlot);
+    if (action === "open") openFromCatalog(id);
     if (action === "toggle") toggle(id);
     if (action === "compare") toggleCompare(id);
     if (action === "reset") {
@@ -170,6 +173,7 @@ function bindEvents() {
   $("exportTeam").addEventListener("click", (event) => exportTeam(event.currentTarget));
   $("importTeam").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", importTeam);
+  setupPlayerNav();
 }
 
 try {

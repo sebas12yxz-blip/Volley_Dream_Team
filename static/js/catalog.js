@@ -12,7 +12,7 @@ export function setupFilters(onChange) {
   ["filterTeam", "filterPosition", "sortBy"].forEach((id) => $(id).addEventListener("change", onChange));
 }
 
-function results() {
+export function results() {
   const query = plain($("search").value.trim());
   const country = $("filterTeam").value;
   const position = $("filterPosition").value;

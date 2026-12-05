@@ -301,6 +301,25 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 .medal-silver i { color: var(--silver); }
 .medal-bronze i { color: var(--bronze); }
 .medal-award i { color: var(--cyan); }
+/* Navegación entre fichas */
+.modal-footer { justify-content: space-between; gap: 8px; }
+.modal-footer > * { margin: 0; }
+.nav-count { color: var(--muted); font: 600 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.player-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.player-nav {
+  position: absolute; top: 50%; z-index: 6; transform: translateY(-50%);
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  color: #fff; background: rgb(17 24 39 / .55); backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / .22); border-radius: 50%; box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+  font-size: 1.45rem; transition: transform .2s, box-shadow .2s, border-color .2s, background-color .2s;
+}
+.player-nav.is-prev { left: -76px; }
+.player-nav.is-next { right: -76px; }
+.player-nav:hover { background: rgb(17 24 39 / .75); border-color: var(--cyan); box-shadow: 0 0 0 4px var(--glow), 0 0 26px var(--glow); transform: translateY(-50%) scale(1.1); }
+.player-nav:active { transform: translateY(-50%) scale(.96); }
+[data-bs-theme="light"] .player-nav { color: var(--text); background: rgb(255 255 255 / .7); border-color: rgb(11 17 32 / .14); }
+[data-bs-theme="light"] .player-nav:hover { background: rgb(255 255 255 / .92); border-color: var(--cyan); }
+
 .versus { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 20px; }
 .versus .radar { height: 360px; }
 .versus table { width: 100%; }
@@ -354,6 +373,10 @@ body:has(.compare-tray:not([hidden])) .toast-container { margin-bottom: 72px; }
 
 @media (max-width: 1399.98px) {
   .filters { grid-template-columns: 1fr 1fr; }
+  /* Sin hueco junto a la ficha, las flechas entran dentro del borde. */
+  .player-nav { width: 44px; height: 44px; font-size: 1.2rem; }
+  .player-nav.is-prev { left: 10px; }
+  .player-nav.is-next { right: 18px; }
 }
 @media (max-width: 991.98px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
@@ -381,6 +404,11 @@ body:has(.compare-tray:not([hidden])) .toast-container { margin-bottom: 72px; }
   .profile-main { padding-right: 0; }
   .profile-stats, .versus { grid-template-columns: minmax(0, 1fr); }
   .modal-footer .btn { flex: 1 1 40%; }
+  .player-actions { flex: 1 1 100%; }
+  .nav-count { flex: 1 1 100%; text-align: center; }
+  .player-nav { width: 40px; height: 40px; }
+  .player-nav.is-prev { left: 6px; }
+  .player-nav.is-next { right: 6px; }
   .court-actions { gap: 8px; }
   .court-actions > .btn { flex: 1 1 auto; padding-inline: 6px; font-size: .92rem; white-space: nowrap; }
   .court-actions > .btn-file { flex: 1 1 40%; }
