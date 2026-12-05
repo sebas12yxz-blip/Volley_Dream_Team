@@ -47,9 +47,11 @@ document.addEventListener("error", (event) => {
   if (event.target.tagName === "IMG" && id) event.target.outerHTML = silhouette(catalog.byId.get(id));
 }, true);
 
-export function toast(message, { canUndo = false } = {}) {
+// tone: "success" o "error" añade una franja de color al aviso.
+export function toast(message, { canUndo = false, tone = "" } = {}) {
   $("toastText").textContent = message;
   $("toastUndo").hidden = !canUndo;
+  $("toast").dataset.tone = tone;
   bootstrap.Toast.getOrCreateInstance($("toast"), { delay: 4500 }).show();
 }
 

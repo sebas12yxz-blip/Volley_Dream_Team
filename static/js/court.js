@@ -8,7 +8,7 @@ function average(values) {
   return known.length ? known.reduce((sum, value) => sum + value, 0) / known.length : null;
 }
 
-function computeMetrics() {
+export function computeMetrics() {
   const players = lineup();
   const only = (...positions) => players.filter((player) => positions.includes(player.position));
   return [

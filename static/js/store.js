@@ -129,8 +129,48 @@ export function autoFill() {
 
 export const loadTeam = (raw) => commit(sanitize(raw));
 
+// Respaldo descargable: nombre, color, rotación y el id del jugador de cada puesto, líbero incluido.
+export function exportData(ovr) {
+  return {
+    app: "volley-dream-team",
+    version: 2,
+    teamName: team.name.trim() || "Mi Dream Team",
+    teamColor: team.color,
+    exportedAt: new Date().toISOString(),
+    ovr,
+    rotation: { ...team.rotation },
+    positions: SLOTS.map(({ id, position }) => ({
+      slot: id,
+      position,
+      zone: team.rotation[id] ?? null,
+      playerId: team.slots[id],
+      playerName: playerIn(id)?.name ?? null,
+    })),
+  };
+}
+
+export class ImportError extends Error {}
+
+// Acepta el formato de exportData y el anterior ({ name, color, slots, rotation }).
 export function importTeam(text) {
-  const raw = JSON.parse(text);
-  if (!raw?.slots || typeof raw.slots !== "object") throw new Error("Formato desconocido");
-  loadTeam(raw);
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new ImportError("el archivo no es un .json válido");
+  }
+  if (Array.isArray(raw?.positions)) {
+    raw = {
+      name: raw.teamName,
+      color: raw.teamColor,
+      rotation: raw.rotation,
+      slots: Object.fromEntries(raw.positions.map((item) => [item?.slot, item?.playerId])),
+    };
+  }
+  if (!raw?.slots || typeof raw.slots !== "object") throw new ImportError("el archivo no contiene un equipo de Volley Dream Team");
+  const clean = sanitize(raw);
+  const count = Object.values(clean.slots).filter(Boolean).length;
+  if (!count && Object.values(raw.slots).some(Boolean)) throw new ImportError("ningún jugador del archivo existe en el catálogo");
+  commit(clean);
+  return count;
 }

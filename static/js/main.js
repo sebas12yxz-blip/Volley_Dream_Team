@@ -4,7 +4,8 @@ import { renderCatalog, setupFilters } from "./catalog.js";
 import { renderCourt } from "./court.js";
 import { closePlayer, openCompare, openPlayer, renderTray } from "./modals.js";
 import { setupSettings } from "./settings.js";
-import { $, POSITIONS, hideToast, plain, toast } from "./ui.js";
+import { exportTeam, importTeam } from "./share.js";
+import { $, POSITIONS, hideToast, toast } from "./ui.js";
 
 let activeSlot = null; // Espacio de la cancha que se está rellenando.
 let savedPosition = ""; // Filtro de posición anterior a elegir un espacio.
@@ -90,25 +91,6 @@ function toggleCompare(playerId) {
   render();
 }
 
-function exportTeam() {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(store.team, null, 2)], { type: "application/json" }));
-  const name = plain(store.team.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mi-dream-team";
-  Object.assign(document.createElement("a"), { href: url, download: `${name}.json` }).click();
-  URL.revokeObjectURL(url);
-}
-
-async function importTeam(event) {
-  const [file] = event.target.files;
-  if (!file) return;
-  try {
-    store.importTeam(await file.text());
-    toast("Equipo importado", { canUndo: true });
-  } catch {
-    toast("Ese archivo no contiene un equipo válido");
-  }
-  event.target.value = "";
-}
-
 function bindEvents() {
   setupFilters((event) => {
     // Cambiar la posición a mano cancela la elección en curso.
@@ -185,7 +167,7 @@ function bindEvents() {
     store.clearSlots();
     toast("Cancha vacía", { canUndo: true });
   });
-  $("exportTeam").addEventListener("click", exportTeam);
+  $("exportTeam").addEventListener("click", (event) => exportTeam(event.currentTarget));
   $("importTeam").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", importTeam);
 }
