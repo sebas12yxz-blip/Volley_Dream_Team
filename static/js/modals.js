@@ -58,7 +58,11 @@ function actionsHtml(player, activeSlot) {
 function renderPlayer(id, activeSlot) {
   const player = catalog.byId.get(id);
   const country = catalog.teamByCode.get(player.team);
-  const fact = (label, value) => `<div><dt>${label}</dt><dd>${esc(value ?? "—")}</dd></div>`;
+  const estimated = new Set(player.estimated ?? []);
+  // Los valores sin fuente oficial se marcan con ≈ y una nota al pasar el cursor.
+  const fact = (label, value, key) => estimated.has(key)
+    ? `<div><dt>${label}</dt><dd class="is-estimated" title="Valor aproximado, estimado a partir de sus partidos"><span aria-hidden="true">≈</span>${esc(value)}<span class="visually-hidden"> (aproximado)</span></dd></div>`
+    : `<div><dt>${label}</dt><dd>${esc(value ?? "—")}</dd></div>`;
   $("playerModalBody").innerHTML = `
     <div class="profile">
       <div class="profile-photo">
@@ -75,9 +79,9 @@ function renderPlayer(id, activeSlot) {
         <dl class="facts">
           ${fact("Edad", player.age)}
           ${fact("Estatura", measure(player.height))}
-          ${fact("Alcance en ataque", measure(player.spike_reach))}
-          ${fact("Alcance en bloqueo", measure(player.block_reach))}
-          ${fact("Mano", HANDS[player.hand])}
+          ${fact("Alcance en ataque", measure(player.spike_reach), "spike_reach")}
+          ${fact("Alcance en bloqueo", measure(player.block_reach), "block_reach")}
+          ${fact("Mano", HANDS[player.hand], "hand")}
         </dl>
       </div>
       <section class="profile-stats">

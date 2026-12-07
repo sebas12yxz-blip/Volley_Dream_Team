@@ -286,6 +286,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 6px; }
 .facts dt { color: var(--muted); font-size: .78rem; font-weight: 400; }
 .facts dd { font: 600 1.35rem/1.2 var(--display); }
+.facts dd.is-estimated { cursor: help; }
+.facts dd.is-estimated > span[aria-hidden] { color: var(--muted); margin-right: 2px; }
 .profile-stats, .profile-honours { grid-column: 1 / -1; }
 .profile-stats { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; align-items: center; }
 .profile-stats h3 { grid-column: 1 / -1; }
