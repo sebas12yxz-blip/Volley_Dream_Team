@@ -1,5 +1,6 @@
 """Volley Dream Team: servidor Flask."""
 import mimetypes
+import os
 
 from flask import Flask, jsonify, render_template, request, session
 
@@ -18,6 +19,8 @@ app.config.update(
     SESSION_COOKIE_NAME="volley_session",
     SESSION_COOKIE_SAMESITE="Lax",
     MAX_CONTENT_LENGTH=16 * 1024,
+    # En el servidor publicado (HTTPS), la cookie de sesión no viaja por HTTP.
+    SESSION_COOKIE_SECURE=os.environ.get("VOLLEY_HTTPS") == "1",
 )
 
 
