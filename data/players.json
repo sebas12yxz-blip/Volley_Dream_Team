@@ -34,7 +34,6 @@
       "spike_reach": 345,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Bogdanka LUK Lublin", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 62, "block": 80, "serve": 79, "reception": 45, "defense": 80, "setting": 90},
       "achievements": [
@@ -147,7 +146,6 @@
       "spike_reach": 365,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "PGE Projekt Warszawa", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 87, "block": 93, "serve": 80, "reception": 25, "defense": 55, "setting": 42},
       "achievements": [
@@ -169,7 +167,6 @@
       "spike_reach": 370,
       "block_reach": 350,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "ZAKSA Kędzierzyn-Koźle", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 88, "block": 89, "serve": 79, "reception": 28, "defense": 60, "setting": 45},
       "achievements": [
@@ -193,7 +190,6 @@
       "spike_reach": 320,
       "block_reach": 300,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Aluron CMC Warta Zawiercie", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 90, "defense": 91, "setting": 74},
       "achievements": [
@@ -330,7 +326,6 @@
       "spike_reach": 350,
       "block_reach": 325,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Gas Sales Bluenergy Piacenza", "league": "SuperLega (Italia)"},
       "stats": {"attack": 87, "block": 88, "serve": 80, "reception": 28, "defense": 62, "setting": 48},
       "achievements": [
@@ -356,7 +351,6 @@
       "spike_reach": 340,
       "block_reach": 322,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Valsa Group Modena", "league": "SuperLega (Italia)"},
       "stats": {"attack": 83, "block": 84, "serve": 76, "reception": 25, "defense": 58, "setting": 42},
       "achievements": [
@@ -377,7 +371,6 @@
       "spike_reach": 310,
       "block_reach": 290,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cucine Lube Civitanova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 22, "block": 10, "serve": 30, "reception": 91, "defense": 93, "setting": 76},
       "achievements": [
@@ -483,7 +476,6 @@
       "spike_reach": 337,
       "block_reach": 317,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Sir Susa Scai Perugia", "league": "SuperLega (Italia)"},
       "stats": {"attack": 86, "block": 76, "serve": 84, "reception": 89, "defense": 86, "setting": 74},
       "achievements": [
@@ -505,7 +497,6 @@
       "spike_reach": 334,
       "block_reach": 328,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Tours VB", "league": "Ligue A (Francia)"},
       "stats": {"attack": 82, "block": 84, "serve": 77, "reception": 26, "defense": 58, "setting": 43},
       "achievements": [
@@ -525,7 +516,6 @@
       "spike_reach": 342,
       "block_reach": 322,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Alterna Stade Poitevin", "league": "Ligue A (Francia)"},
       "stats": {"attack": 83, "block": 83, "serve": 76, "reception": 25, "defense": 58, "setting": 42},
       "achievements": [
@@ -545,7 +535,6 @@
       "spike_reach": 320,
       "block_reach": 305,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "AS Cannes", "league": "Ligue A (Francia)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 86, "defense": 88, "setting": 72},
       "achievements": [
@@ -567,8 +556,7 @@
       "height": 181,
       "spike_reach": 325,
       "block_reach": 305,
-      "hand": "right",
-      "estimated": ["hand"],
+      "hand": "left",
       "club": {"name": "Wolfdogs Nagoya", "league": "SV.League (Japón)"},
       "stats": {"attack": 48, "block": 62, "serve": 74, "reception": 50, "defense": 84, "setting": 90},
       "achievements": [
@@ -664,7 +652,6 @@
       "spike_reach": 343,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Suntory Sunbirds", "league": "SV.League (Japón)"},
       "stats": {"attack": 84, "block": 85, "serve": 80, "reception": 30, "defense": 64, "setting": 46},
       "achievements": [
@@ -689,7 +676,6 @@
       "spike_reach": 350,
       "block_reach": 333,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Osaka Bluteon", "league": "SV.League (Japón)"},
       "stats": {"attack": 85, "block": 82, "serve": 79, "reception": 28, "defense": 62, "setting": 43},
       "achievements": [
@@ -709,7 +695,6 @@
       "spike_reach": 301,
       "block_reach": 280,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Osaka Bluteon", "league": "SV.League (Japón)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 91, "defense": 95, "setting": 78},
       "achievements": [
@@ -733,7 +718,6 @@
       "spike_reach": 345,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Dinamo Moscú", "league": "Superliga (Rusia)"},
       "stats": {"attack": 68, "block": 83, "serve": 87, "reception": 45, "defense": 78, "setting": 90},
       "achievements": [
@@ -799,7 +783,6 @@
       "spike_reach": 350,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Dinamo Moscú", "league": "Superliga (Rusia)"},
       "stats": {"attack": 86, "block": 80, "serve": 85, "reception": 82, "defense": 79, "setting": 66},
       "achievements": [
@@ -820,7 +803,6 @@
       "spike_reach": 355,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Dinamo Moscú", "league": "Superliga (Rusia)"},
       "stats": {"attack": 88, "block": 89, "serve": 79, "reception": 25, "defense": 56, "setting": 44},
       "achievements": [
@@ -843,7 +825,6 @@
       "spike_reach": 365,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Lokomotiv Novosibirsk", "league": "Superliga (Rusia)"},
       "stats": {"attack": 86, "block": 88, "serve": 78, "reception": 24, "defense": 54, "setting": 42},
       "achievements": [],
@@ -861,7 +842,6 @@
       "spike_reach": 300,
       "block_reach": 290,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Dinamo Moscú", "league": "Superliga (Rusia)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 87, "defense": 87, "setting": 72},
       "achievements": [],
@@ -910,7 +890,6 @@
       "spike_reach": 361,
       "block_reach": 341,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Olympiacos", "league": "Volley League (Grecia)"},
       "stats": {"attack": 87, "block": 83, "serve": 86, "reception": 24, "defense": 64, "setting": 46},
       "achievements": [
@@ -969,7 +948,6 @@
       "spike_reach": 353,
       "block_reach": 333,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cuneo Volley", "league": "SuperLega (Italia)"},
       "stats": {"attack": 84, "block": 73, "serve": 82, "reception": 87, "defense": 88, "setting": 76},
       "achievements": [
@@ -989,7 +967,6 @@
       "spike_reach": 356,
       "block_reach": 335,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Toray Arrows Shizuoka", "league": "SV.League (Japón)"},
       "stats": {"attack": 87, "block": 86, "serve": 79, "reception": 28, "defense": 64, "setting": 48},
       "achievements": [
@@ -1015,7 +992,6 @@
       "spike_reach": 351,
       "block_reach": 335,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Gas Sales Bluenergy Piacenza", "league": "SuperLega (Italia)"},
       "stats": {"attack": 88, "block": 85, "serve": 78, "reception": 27, "defense": 62, "setting": 46},
       "achievements": [
@@ -1036,7 +1012,6 @@
       "spike_reach": 330,
       "block_reach": 321,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Berlin Recycling Volleys", "league": "Bundesliga (Alemania)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 91, "defense": 92, "setting": 78},
       "achievements": [
@@ -1072,7 +1047,6 @@
       "spike_reach": 320,
       "block_reach": 302,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Fenerbahçe", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 54, "block": 68, "serve": 78, "reception": 46, "defense": 86, "setting": 91},
       "achievements": [
@@ -1180,7 +1154,6 @@
       "spike_reach": 356,
       "block_reach": 329,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Itas Trentino", "league": "SuperLega (Italia)"},
       "stats": {"attack": 88, "block": 87, "serve": 79, "reception": 27, "defense": 62, "setting": 46},
       "achievements": [
@@ -1211,7 +1184,6 @@
       "spike_reach": 340,
       "block_reach": 328,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "JTEKT Stings Aichi", "league": "SV.League (Japón)"},
       "stats": {"attack": 85, "block": 86, "serve": 78, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [
@@ -1231,7 +1203,6 @@
       "spike_reach": 300,
       "block_reach": 295,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Itambé Minas", "league": "Superliga (Brasil)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 88, "defense": 91, "setting": 74},
       "achievements": [
@@ -1262,7 +1233,6 @@
       "spike_reach": 330,
       "block_reach": 315,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "ACH Volley Ljubljana", "league": "1. DOL (Eslovenia)"},
       "stats": {"attack": 52, "block": 66, "serve": 76, "reception": 44, "defense": 80, "setting": 86},
       "achievements": [
@@ -1282,7 +1252,6 @@
       "spike_reach": 370,
       "block_reach": 342,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Valsa Group Modena", "league": "SuperLega (Italia)"},
       "stats": {"attack": 88, "block": 80, "serve": 89, "reception": 24, "defense": 62, "setting": 45},
       "achievements": [
@@ -1302,7 +1271,6 @@
       "spike_reach": 370,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Asseco Resovia Rzeszów", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 85, "block": 81, "serve": 87, "reception": 79, "defense": 77, "setting": 68},
       "achievements": [
@@ -1325,7 +1293,6 @@
       "spike_reach": 370,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Rana Verona", "league": "SuperLega (Italia)"},
       "stats": {"attack": 90, "block": 77, "serve": 88, "reception": 80, "defense": 79, "setting": 67},
       "achievements": [
@@ -1396,7 +1363,6 @@
       "spike_reach": 320,
       "block_reach": 310,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "ACH Volley Ljubljana", "league": "1. DOL (Eslovenia)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 88, "defense": 89, "setting": 74},
       "achievements": [
@@ -1420,7 +1386,6 @@
       "spike_reach": 363,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cucine Lube Civitanova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 74, "block": 86, "serve": 92, "reception": 45, "defense": 76, "setting": 89},
       "achievements": [
@@ -1462,7 +1427,6 @@
       "spike_reach": 348,
       "block_reach": 326,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Halkbank Ankara", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 86, "block": 77, "serve": 85, "reception": 80, "defense": 77, "setting": 65},
       "achievements": [],
@@ -1480,7 +1444,6 @@
       "spike_reach": 362,
       "block_reach": 343,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Ślepsk Malow Suwałki", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 83, "block": 79, "serve": 81, "reception": 81, "defense": 78, "setting": 66},
       "achievements": [
@@ -1500,7 +1463,6 @@
       "spike_reach": 360,
       "block_reach": 343,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Bogdanka LUK Lublin", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 88, "block": 89, "serve": 79, "reception": 26, "defense": 60, "setting": 45},
       "achievements": [
@@ -1523,7 +1485,6 @@
       "spike_reach": 357,
       "block_reach": 336,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Vero Volley Monza", "league": "SuperLega (Italia)"},
       "stats": {"attack": 84, "block": 85, "serve": 80, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [
@@ -1543,7 +1504,6 @@
       "spike_reach": 353,
       "block_reach": 328,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Vero Volley Monza", "league": "SuperLega (Italia)"},
       "stats": {"attack": 60, "block": 40, "serve": 60, "reception": 83, "defense": 82, "setting": 68},
       "achievements": [],
@@ -1561,7 +1521,6 @@
       "spike_reach": 340,
       "block_reach": 320,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Gaziantep Gençlik Spor", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 56, "block": 74, "serve": 79, "reception": 44, "defense": 79, "setting": 86},
       "achievements": [
@@ -1583,7 +1542,6 @@
       "spike_reach": 345,
       "block_reach": 320,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Dinamo Bucarest", "league": "Divizia A1 (Rumania)"},
       "stats": {"attack": 86, "block": 80, "serve": 84, "reception": 24, "defense": 65, "setting": 46},
       "achievements": [
@@ -1627,7 +1585,6 @@
       "spike_reach": 350,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Tinet Prata di Pordenone", "league": "Serie A2 (Italia)"},
       "stats": {"attack": 87, "block": 80, "serve": 84, "reception": 83, "defense": 81, "setting": 68},
       "achievements": [
@@ -1650,7 +1607,7 @@
       "spike_reach": 357,
       "block_reach": 337,
       "hand": "right",
-      "estimated": ["spike_reach", "block_reach", "hand"],
+      "estimated": ["spike_reach", "block_reach"],
       "club": {"name": "Foinikas Syros", "league": "Volley League (Grecia)"},
       "stats": {"attack": 83, "block": 84, "serve": 78, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [
@@ -1670,7 +1627,6 @@
       "spike_reach": 356,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Montpellier Volley", "league": "Ligue A (Francia)"},
       "stats": {"attack": 82, "block": 84, "serve": 77, "reception": 24, "defense": 56, "setting": 42},
       "achievements": [
@@ -1690,7 +1646,6 @@
       "spike_reach": 317,
       "block_reach": 300,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Energa Trefl Gdańsk", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 86, "defense": 88, "setting": 73},
       "achievements": [
@@ -1712,7 +1667,6 @@
       "spike_reach": 335,
       "block_reach": 315,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "ZAKSA Kędzierzyn-Koźle", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 54, "block": 71, "serve": 80, "reception": 45, "defense": 82, "setting": 88},
       "achievements": [
@@ -1733,7 +1687,7 @@
       "spike_reach": 357,
       "block_reach": 339,
       "hand": "right",
-      "estimated": ["spike_reach", "block_reach", "hand"],
+      "estimated": ["spike_reach", "block_reach"],
       "club": {"name": "Olympiacos", "league": "Volley League (Grecia)"},
       "stats": {"attack": 86, "block": 80, "serve": 86, "reception": 78, "defense": 76, "setting": 64},
       "achievements": [],
@@ -1751,7 +1705,6 @@
       "spike_reach": 345,
       "block_reach": 325,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Ślepsk Malow Suwałki", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 84, "block": 77, "serve": 85, "reception": 83, "defense": 80, "setting": 68},
       "achievements": [],
@@ -1769,7 +1722,6 @@
       "spike_reach": 338,
       "block_reach": 324,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Asseco Resovia Rzeszów", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 86, "block": 77, "serve": 85, "reception": 82, "defense": 79, "setting": 67},
       "achievements": [],
@@ -1787,7 +1739,6 @@
       "spike_reach": 360,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Conectabalear CV Manacor", "league": "Superliga (España)"},
       "stats": {"attack": 87, "block": 86, "serve": 78, "reception": 25, "defense": 57, "setting": 44},
       "achievements": [
@@ -1808,7 +1759,6 @@
       "spike_reach": 350,
       "block_reach": 322,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Wolfdogs Nagoya", "league": "SV.League (Japón)"},
       "stats": {"attack": 87, "block": 86, "serve": 80, "reception": 25, "defense": 59, "setting": 44},
       "achievements": [],
@@ -1826,7 +1776,6 @@
       "spike_reach": 343,
       "block_reach": 309,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Berlin Recycling Volleys", "league": "Bundesliga (Alemania)"},
       "stats": {"attack": 80, "block": 68, "serve": 78, "reception": 87, "defense": 83, "setting": 72},
       "achievements": [
@@ -1847,7 +1796,6 @@
       "spike_reach": 340,
       "block_reach": 335,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Hebei Baoding Wolves", "league": "Superliga (China)"},
       "stats": {"attack": 54, "block": 73, "serve": 78, "reception": 43, "defense": 78, "setting": 85},
       "achievements": [
@@ -1866,8 +1814,8 @@
       "height": 194,
       "spike_reach": 350,
       "block_reach": 332,
-      "hand": "right",
-      "estimated": ["spike_reach", "block_reach", "hand"],
+      "hand": "left",
+      "estimated": ["spike_reach", "block_reach"],
       "club": {"name": "Jastrzębie Barkom", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 85, "block": 75, "serve": 86, "reception": 24, "defense": 66, "setting": 46},
       "achievements": [
@@ -1915,7 +1863,7 @@
       "spike_reach": 370,
       "block_reach": 350,
       "hand": "right",
-      "estimated": ["spike_reach", "hand"],
+      "estimated": ["spike_reach"],
       "club": {"name": "Panathinaikos", "league": "Volley League (Grecia)"},
       "stats": {"attack": 85, "block": 77, "serve": 89, "reception": 79, "defense": 77, "setting": 66},
       "achievements": [
@@ -1936,7 +1884,6 @@
       "spike_reach": 360,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "PGE Projekt Warszawa", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 87, "block": 89, "serve": 79, "reception": 25, "defense": 58, "setting": 44},
       "achievements": [
@@ -1961,7 +1908,7 @@
       "spike_reach": 380,
       "block_reach": 360,
       "hand": "right",
-      "estimated": ["spike_reach", "hand"],
+      "estimated": ["spike_reach"],
       "club": {"name": "Jastrzębie Barkom", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 82, "block": 83, "serve": 76, "reception": 23, "defense": 55, "setting": 41},
       "achievements": [
@@ -1981,7 +1928,7 @@
       "spike_reach": 310,
       "block_reach": 300,
       "hand": "right",
-      "estimated": ["spike_reach", "hand"],
+      "estimated": ["spike_reach"],
       "club": {"name": "Jihostroj České Budějovice", "league": "Extraliga (República Checa)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 84, "defense": 85, "setting": 70},
       "achievements": [
@@ -2000,8 +1947,7 @@
       "height": 190,
       "spike_reach": 360,
       "block_reach": 335,
-      "hand": "right",
-      "estimated": ["hand"],
+      "hand": "left",
       "club": {"name": "Istanbul Gençlik", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 66, "block": 76, "serve": 79, "reception": 42, "defense": 78, "setting": 86},
       "achievements": [
@@ -2022,7 +1968,6 @@
       "spike_reach": 367,
       "block_reach": 338,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Zalău", "league": "Divizia A1 (Rumania)"},
       "stats": {"attack": 84, "block": 81, "serve": 82, "reception": 22, "defense": 60, "setting": 43},
       "achievements": [
@@ -2115,7 +2060,6 @@
       "spike_reach": 356,
       "block_reach": 350,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Akkuş Belediyespor", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 86, "block": 84, "serve": 86, "reception": 24, "defense": 57, "setting": 43},
       "achievements": [
@@ -2140,7 +2084,6 @@
       "spike_reach": 325,
       "block_reach": 320,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Ángeles de la Ciudad de México", "league": "Liga Mexicana (México)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 84, "defense": 86, "setting": 70},
       "achievements": [
@@ -2189,7 +2132,6 @@
       "spike_reach": 342,
       "block_reach": 322,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Steam Hemarpol Politechnika Częstochowa", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 84, "block": 78, "serve": 83, "reception": 23, "defense": 64, "setting": 45},
       "achievements": [
@@ -2209,7 +2151,6 @@
       "spike_reach": 333,
       "block_reach": 315,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Tokyo Great Bears", "league": "SV.League (Japón)"},
       "stats": {"attack": 86, "block": 77, "serve": 85, "reception": 82, "defense": 80, "setting": 67},
       "achievements": [
@@ -2232,7 +2173,6 @@
       "spike_reach": 336,
       "block_reach": 320,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Sada Cruzeiro", "league": "Superliga (Brasil)"},
       "stats": {"attack": 85, "block": 77, "serve": 84, "reception": 81, "defense": 79, "setting": 66},
       "achievements": [
@@ -2280,7 +2220,7 @@
       "spike_reach": 358,
       "block_reach": 338,
       "hand": "right",
-      "estimated": ["spike_reach", "block_reach", "hand"],
+      "estimated": ["spike_reach", "block_reach"],
       "club": {"name": "Berlin Recycling Volleys", "league": "Bundesliga (Alemania)"},
       "stats": {"attack": 85, "block": 85, "serve": 78, "reception": 25, "defense": 59, "setting": 43},
       "achievements": [
@@ -2305,7 +2245,6 @@
       "spike_reach": 320,
       "block_reach": 300,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Stade Poitevin", "league": "Ligue A (Francia)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 85, "defense": 87, "setting": 72},
       "achievements": [
@@ -2326,7 +2265,6 @@
       "spike_reach": 325,
       "block_reach": 307,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Knack Roeselare", "league": "Liga A (Bélgica)"},
       "stats": {"attack": 50, "block": 67, "serve": 78, "reception": 45, "defense": 82, "setting": 87},
       "achievements": [
@@ -2388,7 +2326,6 @@
       "spike_reach": 345,
       "block_reach": 325,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Allianz Milano", "league": "SuperLega (Italia)"},
       "stats": {"attack": 84, "block": 74, "serve": 84, "reception": 85, "defense": 82, "setting": 69},
       "achievements": [
@@ -2425,7 +2362,6 @@
       "spike_reach": 345,
       "block_reach": 321,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Greenyard Maaseik", "league": "Liga A (Bélgica)"},
       "stats": {"attack": 83, "block": 83, "serve": 77, "reception": 24, "defense": 57, "setting": 42},
       "achievements": [],
@@ -2443,7 +2379,6 @@
       "spike_reach": 316,
       "block_reach": 301,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Greenyard Maaseik", "league": "Liga A (Bélgica)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 83, "defense": 85, "setting": 70},
       "achievements": [],
@@ -2549,7 +2484,6 @@
       "spike_reach": 366,
       "block_reach": 335,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cucine Lube Civitanova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 85, "block": 87, "serve": 77, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [
@@ -2569,7 +2503,6 @@
       "spike_reach": 362,
       "block_reach": 321,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Osaka Bluteon", "league": "SV.League (Japón)"},
       "stats": {"attack": 85, "block": 84, "serve": 83, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [
@@ -2590,7 +2523,7 @@
       "height": 175,
       "spike_reach": 310,
       "block_reach": 281,
-      "hand": "left",
+      "hand": "right",
       "club": {"name": "Taoyuan Leopards", "league": "TPVL (Taiwán)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 85, "defense": 86, "setting": 71},
       "achievements": [
@@ -2610,8 +2543,7 @@
       "height": 194,
       "spike_reach": 339,
       "block_reach": 322,
-      "hand": "right",
-      "estimated": ["hand"],
+      "hand": "left",
       "club": {"name": "Halkbank Ankara", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 54, "block": 72, "serve": 78, "reception": 43, "defense": 78, "setting": 86},
       "achievements": [
@@ -2632,7 +2564,6 @@
       "spike_reach": 365,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Fenerbahçe", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 89, "block": 83, "serve": 89, "reception": 23, "defense": 62, "setting": 45},
       "achievements": [
@@ -2657,7 +2588,6 @@
       "spike_reach": 347,
       "block_reach": 326,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Ziraat Bankkart", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 85, "block": 76, "serve": 85, "reception": 82, "defense": 79, "setting": 66},
       "achievements": [
@@ -2678,7 +2608,6 @@
       "spike_reach": 340,
       "block_reach": 315,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Galatasaray", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 83, "block": 79, "serve": 82, "reception": 78, "defense": 75, "setting": 62},
       "achievements": [],
@@ -2696,7 +2625,6 @@
       "spike_reach": 360,
       "block_reach": 350,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Fenerbahçe", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 86, "block": 87, "serve": 78, "reception": 24, "defense": 57, "setting": 43},
       "achievements": [
@@ -2717,7 +2645,6 @@
       "spike_reach": 375,
       "block_reach": 340,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Ziraat Bankkart", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 84, "block": 83, "serve": 78, "reception": 24, "defense": 57, "setting": 42},
       "achievements": [],
@@ -2735,7 +2662,6 @@
       "spike_reach": 315,
       "block_reach": 300,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Galatasaray", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 83, "defense": 84, "setting": 69},
       "achievements": [],
@@ -2753,7 +2679,6 @@
       "spike_reach": 335,
       "block_reach": 315,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "NOVA Novokúibyshevsk", "league": "Superliga (Rusia)"},
       "stats": {"attack": 58, "block": 76, "serve": 79, "reception": 44, "defense": 79, "setting": 87},
       "achievements": [
@@ -2776,8 +2701,7 @@
       "height": 202,
       "spike_reach": 337,
       "block_reach": 331,
-      "hand": "right",
-      "estimated": ["hand"],
+      "hand": "left",
       "club": {"name": "Tianjin", "league": "Superliga (China)"},
       "stats": {"attack": 86, "block": 79, "serve": 87, "reception": 23, "defense": 64, "setting": 45},
       "achievements": [
@@ -2817,7 +2741,6 @@
       "spike_reach": 348,
       "block_reach": 334,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cucine Lube Civitanova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 86, "block": 77, "serve": 86, "reception": 81, "defense": 78, "setting": 66},
       "achievements": [],
@@ -2835,7 +2758,6 @@
       "spike_reach": 365,
       "block_reach": 345,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Itas Trentino", "league": "SuperLega (Italia)"},
       "stats": {"attack": 86, "block": 87, "serve": 78, "reception": 25, "defense": 58, "setting": 43},
       "achievements": [],
@@ -2853,7 +2775,6 @@
       "spike_reach": 340,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Stilon Gorzów", "league": "PlusLiga (Polonia)"},
       "stats": {"attack": 84, "block": 83, "serve": 77, "reception": 25, "defense": 58, "setting": 42},
       "achievements": [],
@@ -2871,7 +2792,6 @@
       "spike_reach": 305,
       "block_reach": 290,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "SCMU Craiova", "league": "Divizia A1 (Rumania)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 83, "defense": 85, "setting": 70},
       "achievements": [],
@@ -2889,7 +2809,6 @@
       "spike_reach": 363,
       "block_reach": 336,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Pallavolo Padova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 60, "block": 76, "serve": 80, "reception": 43, "defense": 79, "setting": 86},
       "achievements": [
@@ -2911,7 +2830,6 @@
       "spike_reach": 371,
       "block_reach": 355,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Foolad Sirjan", "league": "Superliga (Irán)"},
       "stats": {"attack": 87, "block": 80, "serve": 86, "reception": 22, "defense": 62, "setting": 44},
       "achievements": [
@@ -2933,7 +2851,6 @@
       "spike_reach": 375,
       "block_reach": 355,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cuneo Volley", "league": "SuperLega (Italia)"},
       "stats": {"attack": 87, "block": 79, "serve": 86, "reception": 80, "defense": 78, "setting": 66},
       "achievements": [
@@ -2958,7 +2875,6 @@
       "spike_reach": 373,
       "block_reach": 355,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Hebei Baoding Wolves", "league": "Superliga (China)"},
       "stats": {"attack": 86, "block": 76, "serve": 88, "reception": 81, "defense": 79, "setting": 66},
       "achievements": [
@@ -2982,7 +2898,6 @@
       "spike_reach": 346,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Foolad Sirjan", "league": "Superliga (Irán)"},
       "stats": {"attack": 84, "block": 84, "serve": 77, "reception": 24, "defense": 57, "setting": 42},
       "achievements": [
@@ -3003,7 +2918,6 @@
       "spike_reach": 360,
       "block_reach": 348,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Paykan Teherán", "league": "Superliga (Irán)"},
       "stats": {"attack": 84, "block": 85, "serve": 78, "reception": 24, "defense": 57, "setting": 42},
       "achievements": [
@@ -3025,7 +2939,6 @@
       "spike_reach": 300,
       "block_reach": 290,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Shahrdari Urmia", "league": "Superliga (Irán)"},
       "stats": {"attack": 18, "block": 10, "serve": 30, "reception": 85, "defense": 87, "setting": 72},
       "achievements": [
@@ -3052,7 +2965,6 @@
       "spike_reach": 334,
       "block_reach": 316,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Jihostroj České Budějovice", "league": "Extraliga (República Checa)"},
       "stats": {"attack": 50, "block": 67, "serve": 76, "reception": 43, "defense": 79, "setting": 85},
       "achievements": [
@@ -3073,8 +2985,7 @@
       "height": 200,
       "spike_reach": 355,
       "block_reach": 334,
-      "hand": "right",
-      "estimated": ["hand"],
+      "hand": "left",
       "club": {"name": "Shanghai Bright", "league": "Superliga (China)"},
       "stats": {"attack": 87, "block": 78, "serve": 87, "reception": 24, "defense": 65, "setting": 46},
       "achievements": [
@@ -3095,7 +3006,6 @@
       "spike_reach": 350,
       "block_reach": 330,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Spor Toto Ankara", "league": "Efeler Ligi (Turquía)"},
       "stats": {"attack": 85, "block": 76, "serve": 84, "reception": 82, "defense": 79, "setting": 67},
       "achievements": [
@@ -3115,7 +3025,6 @@
       "spike_reach": 346,
       "block_reach": 336,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Czarni Radom", "league": "1. Liga (Polonia)"},
       "stats": {"attack": 82, "block": 74, "serve": 81, "reception": 81, "defense": 78, "setting": 65},
       "achievements": [],
@@ -3133,7 +3042,6 @@
       "spike_reach": 357,
       "block_reach": 338,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "ČEZ Karlovarsko", "league": "Extraliga (República Checa)"},
       "stats": {"attack": 83, "block": 82, "serve": 76, "reception": 24, "defense": 57, "setting": 42},
       "achievements": [],
@@ -3151,7 +3059,6 @@
       "spike_reach": 352,
       "block_reach": 335,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Cucine Lube Civitanova", "league": "SuperLega (Italia)"},
       "stats": {"attack": 84, "block": 85, "serve": 77, "reception": 23, "defense": 55, "setting": 41},
       "achievements": [
@@ -3171,7 +3078,6 @@
       "spike_reach": 336,
       "block_reach": 305,
       "hand": "right",
-      "estimated": ["hand"],
       "club": {"name": "Lvi Praha", "league": "Extraliga (República Checa)"},
       "stats": {"attack": 20, "block": 10, "serve": 30, "reception": 85, "defense": 86, "setting": 71},
       "achievements": [
