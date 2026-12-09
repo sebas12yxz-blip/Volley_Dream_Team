@@ -13,6 +13,10 @@ export const STATS = {
 
 export const $ = (id) => document.getElementById(id);
 
+// Puestos que acaban de intercambiarse: la cancha y la banca los destacan en el siguiente pintado.
+export const flash = new Set();
+export const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ENTITIES[char]);
 

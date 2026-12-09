@@ -1,6 +1,6 @@
 // Buscador, filtros y tarjetas de jugadores.
 import { measure, prefs } from "./prefs.js";
-import { catalog, slotOf } from "./store.js";
+import { catalog, isBench, slotOf } from "./store.js";
 import { $, POSITIONS, STATS, esc, flag, photo, plain } from "./ui.js";
 
 export function setupFilters(onChange) {
@@ -35,7 +35,8 @@ function cardHtml(player, compared) {
   if (STATS[sort]) detail = `${STATS[sort]} ${player.stats[sort]}`;
   else if (sort === "age") detail = `${player.age} años`;
   const name = esc(player.name);
-  return `<article class="card-player${slot ? " in-team" : ""}" data-player-card="${esc(player.id)}">
+  const bench = isBench(slot);
+  return `<article class="card-player${slot ? " in-team" : ""}${bench ? " on-bench" : ""}" data-player-card="${esc(player.id)}">
     <button class="card-open" type="button" data-action="open" aria-label="Ver ficha de ${name}"></button>
     <div class="card-top">
       <p class="card-ovr">${player.ovr}<span>${player.position}</span></p>
@@ -47,7 +48,7 @@ function cardHtml(player, compared) {
     <p class="card-detail">${detail}</p>
     <div class="card-actions">
       <button class="btn btn-sm ${slot ? "btn-in" : "btn-add"}" type="button" data-action="toggle" aria-label="${slot ? "Quitar" : "Añadir"} a ${name}">
-        <i class="bi ${slot ? "bi-check-lg" : "bi-plus-lg"}" aria-hidden="true"></i> ${slot ? `En ${slot}` : "Añadir"}
+        <i class="bi ${slot ? (bench ? "bi-person-badge" : "bi-check-lg") : "bi-plus-lg"}" aria-hidden="true"></i> ${slot ? (bench ? "En banca" : `En ${slot}`) : "Añadir"}
       </button>
       <button class="btn btn-sm btn-quiet" type="button" data-action="compare" aria-pressed="${compared.includes(player.id)}" aria-label="Comparar a ${name}" title="Comparar">
         <i class="bi bi-bar-chart-steps" aria-hidden="true"></i>

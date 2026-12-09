@@ -1,7 +1,8 @@
 // Exportar el equipo (imagen PNG de la cancha + respaldo .json) e importarlo desde un .json.
 import { computeMetrics } from "./court.js";
+import { prefs } from "./prefs.js";
 import * as store from "./store.js";
-import { $, plain, toast } from "./ui.js";
+import { $, esc, flag, plain, toast } from "./ui.js";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -38,6 +39,20 @@ function inlineFlags(original, clone) {
   });
 }
 
+// Tira compacta con la banca al pie de la imagen (opcional, ver el interruptor junto a Exportar).
+function benchStrip() {
+  const strip = $("exportBench");
+  const show = prefs.exportBench !== false && store.reserves().length > 0;
+  strip.innerHTML = show ? `<p class="export-bench-title">Banca</p>
+    <ol class="export-bench-list">${store.BENCH.map(({ id, position }) => {
+      const player = store.playerIn(id);
+      return player
+        ? `<li><b>${player.ovr}</b>${flag(player.team)}<span>${esc(player.name.split(" ").slice(1).join(" ") || player.name)}</span><small>${position}</small></li>`
+        : `<li class="is-empty"><span>—</span><small>${position}</small></li>`;
+    }).join("")}</ol>` : "";
+  return show;
+}
+
 // Fotografía el marco de la cancha. La clase .export-mode se aplica solo a la copia que
 // html2canvas clona, así que la página no parpadea mientras se genera la imagen.
 async function capture(ovr) {
@@ -45,6 +60,7 @@ async function capture(ovr) {
   $("exportName").textContent = store.team.name.trim() || "Mi Dream Team";
   $("exportOvr").textContent = ovr ?? "—";
   const frame = $("exportFrame");
+  const withBench = benchStrip();
   await Promise.all([document.fonts.ready, flagImages(frame)]);
   const canvas = await html2canvas(frame, {
     scale: 2,
@@ -55,6 +71,7 @@ async function capture(ovr) {
     onclone: (doc) => {
       const copy = doc.getElementById("exportFrame");
       copy.classList.add("export-mode");
+      copy.classList.toggle("with-bench", withBench);
       inlineFlags(frame, copy);
     },
   });
@@ -94,9 +111,8 @@ export async function importTeam(event) {
   event.target.value = "";
   if (!file) return;
   try {
-    const count = store.importTeam(await file.text());
-    const total = store.SLOTS.length;
-    toast(`Equipo «${store.team.name.trim() || "Mi Dream Team"}» importado: ${count} de ${total} titulares`, { canUndo: true, tone: "success" });
+    const { starters, bench } = store.importTeam(await file.text());
+    toast(`Equipo «${store.team.name.trim() || "Mi Dream Team"}» importado: ${starters} de ${store.SLOTS.length} titulares y ${bench} de ${store.BENCH.length} reservas`, { canUndo: true, tone: "success" });
   } catch (error) {
     toast(error instanceof store.ImportError ? `No se pudo importar: ${error.message}` : "No se pudo leer el archivo", { tone: "error" });
   }

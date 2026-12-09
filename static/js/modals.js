@@ -1,6 +1,6 @@
 // Ficha del jugador y comparador.
 import { measure } from "./prefs.js";
-import { catalog, playerIn, slotOf, slotsFor } from "./store.js";
+import { benchFor, catalog, isBench, pairOf, playerIn, slotOf, slotsFor } from "./store.js";
 import { $, POSITIONS, STATS, esc, flag, lastName, photo, radar } from "./ui.js";
 
 const HANDS = { right: "Derecha", left: "Izquierda" };
@@ -39,20 +39,36 @@ function actionsHtml(player, activeSlot) {
   const button = (action, text, style = "btn-quiet", slot = "") =>
     `<button class="btn ${style}" type="button" data-action="${action}" data-slot="${slot}">${text}</button>`;
   const slots = slotsFor(player.position);
+  const bench = benchFor(player.position);
   const current = slotOf(player.id);
   const compare = button("compare", "Comparar");
   if (current) {
-    const other = slots.find((slot) => slot !== current);
+    const group = isBench(current) ? bench : slots;
+    const other = group.find((slot) => slot !== current);
+    const pair = pairOf(current);
+    const partner = playerIn(pair);
+    // Titular ↔ suplente con su par directo (OH1 ↔ OH1-SUB).
+    const cross = isBench(current)
+      ? button("assign", partner ? `<i class="bi bi-arrow-left-right"></i> Titular por ${lastName(partner)}` : `<i class="bi bi-arrow-up"></i> Subir a titular`, "btn-quiet", pair)
+      : button("assign", partner ? `<i class="bi bi-arrow-left-right"></i> Banca por ${lastName(partner)}` : `<i class="bi bi-arrow-down"></i> Enviar a la banca`, "btn-quiet", pair);
     return compare
-      + button("remove", "Quitar del equipo", "btn-quiet", current)
+      + button("remove", isBench(current) ? "Quitar de la banca" : "Quitar del equipo", "btn-quiet", current)
       + (other ? button("assign", `Mover a ${other}`, "btn-quiet", other) : "")
+      + cross
       + button("pick", "Cambiar jugador", "btn-accent", current);
   }
-  const target = slots.includes(activeSlot) ? activeSlot : slots.find((slot) => !playerIn(slot));
-  return compare + (target ? [target] : slots).map((slot) => {
-    const replaced = playerIn(slot);
-    return button("assign", replaced ? `Reemplazar a ${lastName(replaced)}` : "Añadir a mi equipo", "btn-accent", slot);
-  }).join("");
+  // Fuera del equipo: entrar como titular o ir a la banca. Si se está eligiendo un puesto, ese manda.
+  const pickingBench = bench.includes(activeSlot);
+  const options = (group, label, empty, accent) => {
+    const target = group.includes(activeSlot) ? activeSlot : group.find((slot) => !playerIn(slot));
+    return (target ? [target] : group).map((slot) => {
+      const replaced = playerIn(slot);
+      return button("assign", replaced ? `${label} por ${lastName(replaced)}` : empty, accent ? "btn-accent" : "btn-quiet", slot);
+    }).join("");
+  };
+  return compare
+    + options(bench, '<i class="bi bi-person-badge"></i> Banca', '<i class="bi bi-person-badge"></i> Añadir a la banca', pickingBench)
+    + options(slots, "Titular", "Añadir como titular", !pickingBench);
 }
 
 function renderPlayer(id, activeSlot) {

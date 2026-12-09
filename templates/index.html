@@ -23,14 +23,40 @@
   <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
-<body>
-  <header class="topbar">
-    <h1 class="brand"><img src="{{ url_for('static', filename='img/favicon.png') }}" alt="" width="30" height="30"> Volley Dream Team</h1>
-    <p class="ranking-date" id="rankingDate"></p>
-    <button class="btn btn-quiet settings-open" type="button" data-bs-toggle="offcanvas" data-bs-target="#settings" aria-controls="settings">
-      <i class="bi bi-gear-fill" aria-hidden="true"></i> <span>Configuración</span>
-    </button>
-  </header>
+<body id="top">
+  <nav class="navbar navbar-expand-xl sticky-top app-nav" id="appNav" aria-label="Principal">
+    <div class="nav-inner">
+      <a class="brand" href="#top" data-scroll-top aria-label="Volley Dream Team, volver arriba">
+        <span class="brand-mark"><img src="{{ url_for('static', filename='img/favicon.png') }}" alt="" width="30" height="30"></span>
+        <h1>Volley Dream Team</h1>
+      </a>
+
+      <div class="nav-tools">
+        <span class="squad-pill" id="squadPill" role="status" aria-live="polite" title="Convocatoria oficial: 7 titulares y 7 reservas">
+          <i class="bi bi-people-fill" id="squadPillIcon" aria-hidden="true"></i>
+          <span class="squad-pill-label">Plantilla:</span> <b id="squadPillText">0 / 14</b>
+        </span>
+        <button class="btn btn-quiet nav-icon-btn nav-settings" type="button" data-bs-toggle="offcanvas" data-bs-target="#settings" aria-controls="settings" aria-label="Configuración" title="Configuración">
+          <i class="bi bi-gear-fill" aria-hidden="true"></i>
+        </button>
+        <button class="navbar-toggler nav-icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Abrir el menú de secciones">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#seccion-cancha"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Cancha Titular</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seccion-reservas"><i class="bi bi-person-badge" aria-hidden="true"></i> Banca / Reservas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seccion-catalogo"><i class="bi bi-collection" aria-hidden="true"></i> Catálogo de Jugadores</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seccion-carrusel"><i class="bi bi-stars" aria-hidden="true"></i> Showcase Titular</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seccion-footer"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Créditos y Contacto</a></li>
+          <li class="nav-item nav-menu-settings"><button class="nav-link" type="button" data-bs-toggle="offcanvas" data-bs-target="#settings" aria-controls="settings"><i class="bi bi-gear-fill" aria-hidden="true"></i> Configuración</button></li>
+          <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
   <section class="scorebug" aria-label="Métricas del equipo">
     <div class="scorebug-team">
@@ -41,7 +67,7 @@
   </section>
 
   <main class="workspace">
-    <section class="court-panel" id="courtPanel" aria-label="Mi equipo">
+    <section class="court-panel page-section" id="seccion-cancha" aria-label="Cancha titular">
       <div class="team-form">
         <div class="team-name">
           <label for="teamName">Nombre del club</label>
@@ -74,20 +100,41 @@
           </div>
         </div>
       </div>
+      <div class="export-bench" id="exportBench" aria-hidden="true"></div>
       </div>
 
       <div class="court-actions">
-        <button class="btn btn-accent" id="autoFill" type="button"><i class="bi bi-shuffle" aria-hidden="true"></i> Autocompletar</button>
-        <button class="btn btn-quiet" id="clearCourt" type="button"><i class="bi bi-eraser" aria-hidden="true"></i> Limpiar cancha</button>
+        <button class="btn btn-accent" id="autoFill" type="button" title="Completa los 14 puestos: titulares y banca"><i class="bi bi-shuffle" aria-hidden="true"></i> Autocompletar</button>
+        <button class="btn btn-quiet" id="clearCourt" type="button" title="Vacía la cancha y la banca"><i class="bi bi-eraser" aria-hidden="true"></i> Limpiar equipo</button>
         <button class="btn btn-quiet btn-file" id="exportTeam" type="button" title="Descargar la imagen de la cancha y el archivo .json"><i class="bi bi-download" aria-hidden="true"></i> <span>Exportar equipo</span></button>
         <button class="btn btn-quiet btn-file" id="importTeam" type="button" title="Cargar un equipo desde un archivo .json"><i class="bi bi-upload" aria-hidden="true"></i> <span>Importar equipo</span></button>
         <input id="importFile" type="file" accept=".json,application/json" aria-label="Archivo del equipo" hidden>
+        <div class="form-check form-switch export-option">
+          <input class="form-check-input" type="checkbox" role="switch" id="exportBenchToggle">
+          <label class="form-check-label" for="exportBenchToggle">Banca en la imagen</label>
+        </div>
       </div>
     </section>
 
-    <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+    <div class="side-column">
+    <section class="bench-panel page-section" id="seccion-reservas" aria-labelledby="benchTitle">
+      <header class="bench-head">
+        <div>
+          <p class="eyebrow"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Zona técnica</p>
+          <h2 id="benchTitle">Banca de suplentes</h2>
+        </div>
+        <p class="bench-count" id="benchCount" role="status" aria-label="Reservas elegidas"></p>
+      </header>
+      <div class="bench" id="bench"></div>
+      <p class="bench-hint"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Usa el botón de cambio para sustituir al instante a un titular de la misma posición.</p>
+    </section>
+
+    <section class="catalog page-section" id="seccion-catalogo" aria-labelledby="catalogTitle">
       <div class="catalog-head">
-        <h2 id="catalogTitle">Jugadores</h2>
+        <div>
+          <h2 id="catalogTitle">Jugadores</h2>
+          <p class="ranking-date" id="rankingDate"></p>
+        </div>
         <p id="resultCount" role="status"></p>
       </div>
 
@@ -118,7 +165,69 @@
 
       <div class="cards" id="cards"></div>
     </section>
+    </div>
   </main>
+
+  <section class="showroom page-section" id="seccion-carrusel" aria-roledescription="carrusel" aria-labelledby="showTitle">
+    <header class="showroom-head">
+      <div>
+        <p class="eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Showroom</p>
+        <h2 id="showTitle">Los titulares en vitrina</h2>
+      </div>
+      <div class="show-controls">
+        <span class="show-counter" id="showCounter" aria-hidden="true"></span>
+      </div>
+    </header>
+    <div class="show-frame" id="showFrame">
+      <div class="show-stage" id="showStage" aria-live="off"></div>
+      <div class="show-sweep" id="showSweep" aria-hidden="true"></div>
+      <button class="show-arrow is-prev" id="showPrev" type="button" aria-label="Titular anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <button class="show-arrow is-next" id="showNext" type="button" aria-label="Titular siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      <div class="show-progress" aria-hidden="true"><span id="showProgress"></span></div>
+    </div>
+    <div class="show-thumbs" id="showThumbs" role="group" aria-label="Elegir titular"></div>
+  </section>
+
+  <footer class="site-footer page-section" id="seccion-footer">
+    <div class="footer-grid">
+      <section class="footer-col" aria-labelledby="footerAbout">
+        <a class="brand footer-brand" href="#top" data-scroll-top>
+          <span class="brand-mark"><img src="{{ url_for('static', filename='img/favicon.png') }}" alt="" width="30" height="30"></span>
+          <span>Volley Dream Team</span>
+        </a>
+        <h2 class="visually-hidden" id="footerAbout">Sobre el proyecto</h2>
+        <p>Arma tu equipo ideal con los titulares de las 20 mejores selecciones masculinas del ranking FIVB: cancha con rotaciones, banca de 7 reservas, comparador y fichas con estadísticas.</p>
+        <p class="footer-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Proyecto fan-made y educativo, sin fines comerciales. No está afiliado a la FIVB, Volleyball World ni a ninguna federación o club. Las medias y estadísticas son estimaciones.</p>
+      </section>
+
+      <section class="footer-col" aria-labelledby="footerContact">
+        <h2 id="footerContact">Contacto del creador</h2>
+        <!-- Reemplaza los textos entre corchetes y los enlaces con tus datos. -->
+        <ul class="contact-list">
+          <li><span class="contact-item"><span class="contact-icon"><i class="bi bi-person-fill" aria-hidden="true"></i></span><span><small>Autor</small>[Tu Nombre Completo]</span></span></li>
+          <li><a href="mailto:tu.correo@ejemplo.com"><span class="contact-icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span><span><small>Correo</small>[tu.correo@ejemplo.com]</span></a></li>
+          <li><a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="bi bi-github" aria-hidden="true"></i></span><span><small>GitHub</small>[github.com/tu-usuario]</span></a></li>
+          <li><a href="https://www.linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="bi bi-linkedin" aria-hidden="true"></i></span><span><small>LinkedIn</small>[linkedin.com/in/tu-usuario]</span></a></li>
+          <li><a href="https://www.instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="bi bi-instagram" aria-hidden="true"></i></span><span><small>Instagram</small>[@tu_usuario]</span></a></li>
+        </ul>
+      </section>
+
+      <section class="footer-col" aria-labelledby="footerSources">
+        <h2 id="footerSources">Fuentes de información</h2>
+        <ol class="source-list">
+          <li><a href="https://www.fivb.com/" target="_blank" rel="noopener noreferrer"><b>FIVB</b> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><span>Fédération Internationale de Volleyball: ranking mundial oficial, normativas y registros de jugadores.</span></li>
+          <li><a href="https://en.volleyballworld.com/" target="_blank" rel="noopener noreferrer"><b>Volleyball World</b> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><span>Estadísticas, perfiles y plantillas de selecciones.</span></li>
+          <li><a href="https://volleybox.net/" target="_blank" rel="noopener noreferrer"><b>Volleybox</b> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><span>Historial de clubes profesionales, palmarés y datos físicos.</span></li>
+          <li><span class="source-title"><b>Ligas nacionales y clubes oficiales</b></span><span>Actualización de fichajes y temporadas.</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="footer-bar">
+      <p>© <span id="footerYear"></span> Volley Dream Team · Hecho con Python, Flask, Bootstrap 5 y Chart.js</p>
+      <a href="#top" data-scroll-top><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> Volver arriba</a>
+    </div>
+  </footer>
 
   <button class="to-top" id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 

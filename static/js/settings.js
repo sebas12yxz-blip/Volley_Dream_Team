@@ -1,6 +1,6 @@
 // Panel de configuración: cuenta y preferencias.
 import { prefs, setPref } from "./prefs.js";
-import { catalog, lineup, loadTeam, subscribe, team } from "./store.js";
+import { catalog, loadTeam, squad, subscribe, team } from "./store.js";
 import { $, esc, toast } from "./ui.js";
 
 const SAVE_DELAY = 600;
@@ -47,7 +47,7 @@ function enter(account) {
   user = account;
   savedTeam = JSON.stringify(account.team);
   const hasPlayers = Object.values(account.team?.slots ?? {}).some(Boolean);
-  if (hasPlayers || (account.team && !lineup().length)) loadTeam(account.team);
+  if (hasPlayers || (account.team && !squad().length)) loadTeam(account.team);
   saveTeam().catch(saveFailed);
   renderAccount();
   return before !== JSON.stringify(team);

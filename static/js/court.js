@@ -1,7 +1,7 @@
 // Cancha, datos del club y métricas en tiempo real.
 import { measure } from "./prefs.js";
 import { SLOTS, lineup, playerIn, team } from "./store.js";
-import { $, POSITIONS, esc, flag, lastName, photo } from "./ui.js";
+import { $, POSITIONS, esc, flag, flash, lastName, photo } from "./ui.js";
 
 function average(values) {
   const known = values.filter((value) => value != null);
@@ -39,7 +39,7 @@ export const courtOrder = () => READING_ORDER
 
 function slotHtml({ id, position }, activeSlot) {
   const player = playerIn(id);
-  const active = activeSlot === id ? " is-active" : "";
+  const active = (activeSlot === id ? " is-active" : "") + (flash.has(id) ? " is-flash" : "");
   const zone = team.rotation[id];
   const area = zone ? `z${zone}` : id;
   const zoneHtml = zone ? `<span class="zone">${zone}</span>` : "";

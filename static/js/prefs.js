@@ -2,7 +2,7 @@
 const STORAGE_KEY = "volley-dream-team-prefs";
 const systemLight = matchMedia("(prefers-color-scheme: light)");
 
-export const prefs = { theme: "dark", units: "metric", favorite: "" };
+export const prefs = { theme: "dark", units: "metric", favorite: "", exportBench: true };
 
 try {
   Object.assign(prefs, JSON.parse(localStorage.getItem(STORAGE_KEY)));
