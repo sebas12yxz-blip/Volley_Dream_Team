@@ -399,7 +399,7 @@
       "block_reach": 310,
       "hand": "right",
       "club": {"name": "Osaka Bluteon", "league": "SV.League (Japón)"},
-      "stats": {"attack": 74, "block": 83, "serve": 85, "reception": 48, "defense": 83, "setting": 94},
+      "stats": {"attack": 74, "block": 85, "serve": 85, "reception": 48, "defense": 83, "setting": 94},
       "achievements": [
         {"title": "Juegos Olímpicos", "year": 2020, "type": "gold"},
         {"title": "Juegos Olímpicos", "year": 2024, "type": "gold"},
@@ -900,6 +900,35 @@
       ],
       "summary": "Opuesto de 2,10 m y máximo anotador de Estados Unidos en la final de la VNL 2026.",
       "strength": "Definición en balones altos"
+    },
+    {
+      "id": "defalco_tj",
+      "name": "TJ Defalco",
+      "team": "USA",
+      "number": 8,
+      "position": "OH",
+      "birthdate": "1997-04-10",
+      "height": 198,
+      "spike_reach": 340,
+      "block_reach": 328,
+      "hand": "right",
+      "club": {"name": "JTEKT Stings Aichi", "league": "SV.League (Japón)"},
+      "stats": {"attack": 90, "block": 80, "serve": 85, "reception": 81, "defense": 88, "setting": 75},
+      "achievements": [
+        {"title": "Juegos Olímpicos", "year": 2016, "type": "bronze"},
+        {"title": "Juegos Olímpicos", "year": 2024, "type": "bronze"},
+        {"title": "Campeonato Mundial", "year": 2018, "type": "bronze"},
+        {"title": "Volleyball Nations League", "year": 2019, "type": "silver"},
+        {"title": "Volleyball Nations League", "year": 2023, "type": "silver"},
+        {"title": "Volleyball Nations League", "year": 2026, "type": "silver"},
+        {"title": "Copa del Mundo", "year": 2015, "type": "gold"},
+        {"title": "Liga Mundial", "year": 2014, "type": "gold"},
+        {"title": "Campeonato NORCECA", "year": 2013, "type": "gold"},
+        {"title": "Campeonato NORCECA", "year": 2017, "type": "gold"},
+        {"title": "Campeonato NORCECA", "year": 2023, "type": "gold"}
+      ],
+      "summary": "Punta explosivo que combina potencia y técnica. Desicivo para la selección USA en los últimos Olímpicos.",
+      "strength": "Inteligencia y explosividad"
     },
     {
       "id": "anderson_matt",
